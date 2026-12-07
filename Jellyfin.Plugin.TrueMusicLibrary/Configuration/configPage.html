@@ -4,164 +4,284 @@
     <title>True Music Library</title>
 </head>
 <body>
-    <div id="TrueMusicLibraryConfigPage" data-role="page" class="page type-interior pluginConfigurationPage" data-require="emby-input,emby-button,emby-checkbox,emby-textarea,emby-select">
+    <div id="TrueMusicLibraryConfigPage" data-role="page" class="page type-interior pluginConfigurationPage" data-require="emby-button">
         <style>
-            #TrueMusicLibraryConfigPage .tml-cards { display: flex; flex-wrap: wrap; gap: .8em; margin: 1em 0; }
-            #TrueMusicLibraryConfigPage .tml-card { background: rgba(127,127,127,.12); border-radius: .4em; padding: .7em 1em; min-width: 9em; }
-            #TrueMusicLibraryConfigPage .tml-card b { display: block; font-size: 1.6em; }
-            #TrueMusicLibraryConfigPage .tml-chips span { display: inline-block; background: rgba(127,127,127,.18); border-radius: 1em; padding: .1em .7em; margin: .15em; font-size: .9em; }
-            #TrueMusicLibraryConfigPage .tml-chips span.tml-warn { background: rgba(255,170,0,.35); }
-            #TrueMusicLibraryConfigPage .tml-filters button { margin: .2em .3em .2em 0; background: rgba(127,127,127,.22); color: inherit; }
-            #TrueMusicLibraryConfigPage .tml-filters button.tml-on { background: #00a4dc; color: #fff; }
-            #TrueMusicLibraryConfigPage table.tml-table { width: 100%; border-collapse: collapse; font-size: .92em; }
-            #TrueMusicLibraryConfigPage table.tml-table th, #TrueMusicLibraryConfigPage table.tml-table td { text-align: left; padding: .35em .5em; border-bottom: 1px solid rgba(127,127,127,.2); vertical-align: top; }
-            #TrueMusicLibraryConfigPage tr.tml-album { cursor: pointer; }
-            #TrueMusicLibraryConfigPage tr.tml-album:hover { background: rgba(127,127,127,.1); }
-            #TrueMusicLibraryConfigPage tr.tml-tracks td { background: rgba(127,127,127,.06); }
-            #TrueMusicLibraryConfigPage .tml-flag { display: inline-block; font-size: .8em; border-radius: .3em; padding: 0 .4em; margin: 0 .2em .2em 0; background: rgba(127,127,127,.25); }
-            #TrueMusicLibraryConfigPage .tml-flag-Disagreement, #TrueMusicLibraryConfigPage .tml-flag-NoSource { background: rgba(255,170,0,.45); }
-            #TrueMusicLibraryConfigPage .tml-flag-Override { background: rgba(0,164,220,.45); }
-            #TrueMusicLibraryConfigPage .tml-same { opacity: .55; }
-            #TrueMusicLibraryConfigPage .tml-new { color: #52b54b; }
-            #TrueMusicLibraryConfigPage .tml-old { text-decoration: line-through; opacity: .6; }
-            #TrueMusicLibraryConfigPage .tml-override { display: flex; flex-wrap: wrap; align-items: center; gap: .5em; margin: .3em 0 .8em; }
-            #TrueMusicLibraryConfigPage .tml-override input { flex: 1 1 18em; min-width: 0; padding: .45em .6em; border-radius: .3em; border: 1px solid rgba(127,127,127,.4); background: rgba(127,127,127,.12); color: inherit; font: inherit; }
-            #TrueMusicLibraryConfigPage .tml-override button { margin: 0; }
-            #TrueMusicLibraryConfigPage textarea { display: block; width: 100%; box-sizing: border-box; padding: .5em .6em; border-radius: .3em; border: 1px solid rgba(127,127,127,.4); background: rgba(127,127,127,.12); color: inherit; font: inherit; resize: vertical; }
-            #TrueMusicLibraryConfigPage .textareaLabel { display: block; margin-bottom: .3em; }
+            #TrueMusicLibraryConfigPage { --tml-accent: #00a4dc; --tml-on-accent: #04131a; --tml-card: rgba(127,127,127,.1); --tml-line: rgba(127,127,127,.22); --tml-soft: rgba(127,127,127,.16); --tml-soft2: rgba(127,127,127,.24); --tml-ok: #52b54b; --tml-warn: #f0a33a; }
+            #TrueMusicLibraryConfigPage .content-primary { max-width: 82em; }
+            #TrueMusicLibraryConfigPage .tml-muted { opacity: .72; }
+            #TrueMusicLibraryConfigPage .tml-small { font-size: .88em; }
+            #TrueMusicLibraryConfigPage [hidden] { display: none !important; }
+
+            /* en-tête */
+            #TrueMusicLibraryConfigPage .tml-head { display: flex; flex-wrap: wrap; align-items: center; gap: .6em 1em; margin: .5em 0 1em; }
+            #TrueMusicLibraryConfigPage .tml-head h2 { margin: 0; }
+            #TrueMusicLibraryConfigPage .tml-version { font-size: .8em; border: 1px solid var(--tml-line); border-radius: 99px; padding: .1em .7em; }
+            #TrueMusicLibraryConfigPage .tml-pill { display: inline-flex; align-items: center; gap: .5em; font-size: .9em; border-radius: 99px; padding: .35em .9em; background: var(--tml-soft); }
+            #TrueMusicLibraryConfigPage .tml-pill::before { content: ''; width: .55em; height: .55em; border-radius: 50%; background: currentColor; }
+            #TrueMusicLibraryConfigPage .tml-pill.tml-ok { color: #7fd27a; background: rgba(82,181,75,.14); }
+            #TrueMusicLibraryConfigPage .tml-pill.tml-warn { color: #f3b866; background: rgba(240,163,58,.16); }
+            #TrueMusicLibraryConfigPage .tml-pill.tml-busy { color: #5cc8ef; background: rgba(0,164,220,.16); }
+
+            /* onglets */
+            #TrueMusicLibraryConfigPage .tml-tabs { display: flex; gap: .2em; border-bottom: 1px solid var(--tml-line); margin-bottom: 1.4em; flex-wrap: wrap; }
+            #TrueMusicLibraryConfigPage .tml-tab { font: inherit; color: inherit; background: none; border: 0; border-bottom: 3px solid transparent; padding: .75em 1.1em; margin-bottom: -1px; cursor: pointer; opacity: .7; white-space: nowrap; }
+            #TrueMusicLibraryConfigPage .tml-tab[aria-selected="true"] { opacity: 1; font-weight: 600; border-bottom-color: var(--tml-accent); }
+            #TrueMusicLibraryConfigPage .tml-tab:focus-visible { outline: 2px solid var(--tml-accent); outline-offset: -2px; }
+            #TrueMusicLibraryConfigPage .tml-count { font-size: .75em; background: var(--tml-soft2); border-radius: 99px; padding: .05em .6em; margin-left: .3em; font-weight: 400; }
+
+            /* boutons */
+            #TrueMusicLibraryConfigPage .tml-btn { font: inherit; color: inherit; background: var(--tml-soft2); border: 0; border-radius: .6em; padding: .6em 1.15em; min-height: 2.75em; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: .4em; }
+            #TrueMusicLibraryConfigPage .tml-btn:hover { filter: brightness(1.15); }
+            #TrueMusicLibraryConfigPage .tml-btn:focus-visible { outline: 2px solid var(--tml-accent); outline-offset: 2px; }
+            #TrueMusicLibraryConfigPage .tml-btn:disabled { opacity: .45; cursor: default; filter: none; }
+            #TrueMusicLibraryConfigPage .tml-primary { background: var(--tml-accent); color: var(--tml-on-accent); font-weight: 600; }
+            #TrueMusicLibraryConfigPage .tml-ghost { background: transparent; }
+            #TrueMusicLibraryConfigPage .tml-actions { display: flex; flex-wrap: wrap; gap: .5em; align-items: center; }
+
+            /* cartes */
+            #TrueMusicLibraryConfigPage .tml-card { background: var(--tml-card); border: 1px solid var(--tml-line); border-radius: 1em; padding: 1.4em 1.5em; }
+            #TrueMusicLibraryConfigPage .tml-card h3 { margin: 0 0 .3em; font-size: 1.15em; font-weight: 600; }
+            #TrueMusicLibraryConfigPage .tml-stack { display: flex; flex-direction: column; gap: 1.2em; }
+
+            /* accueil */
+            #TrueMusicLibraryConfigPage .tml-hero { display: flex; gap: 1.2em; align-items: flex-start; }
+            #TrueMusicLibraryConfigPage .tml-hero-icon { flex: none; width: 3em; height: 3em; border-radius: 50%; display: grid; place-items: center; background: var(--tml-soft2); }
+            #TrueMusicLibraryConfigPage .tml-hero-icon.tml-ok { background: rgba(82,181,75,.18); color: #7fd27a; }
+            #TrueMusicLibraryConfigPage .tml-hero-icon.tml-warn { background: rgba(240,163,58,.18); color: #f3b866; }
+            #TrueMusicLibraryConfigPage .tml-hero-icon.tml-busy { background: rgba(0,164,220,.18); color: #5cc8ef; }
+            #TrueMusicLibraryConfigPage .tml-hero-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: .7em; }
+            #TrueMusicLibraryConfigPage .tml-hero-body h3 { font-size: 1.45em; margin: 0; }
+            #TrueMusicLibraryConfigPage .tml-hero-body p { margin: 0; }
+            #TrueMusicLibraryConfigPage .tml-progress { height: .55em; border-radius: 99px; background: var(--tml-soft2); overflow: hidden; }
+            #TrueMusicLibraryConfigPage .tml-progress span { display: block; height: 100%; background: var(--tml-accent); transition: width .4s; }
+            #TrueMusicLibraryConfigPage .tml-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(11em, 1fr)); gap: .8em; }
+            #TrueMusicLibraryConfigPage .tml-tile { font: inherit; color: inherit; text-align: left; background: var(--tml-card); border: 1px solid var(--tml-line); border-radius: .8em; padding: .9em 1.1em; }
+            #TrueMusicLibraryConfigPage button.tml-tile { cursor: pointer; }
+            #TrueMusicLibraryConfigPage button.tml-tile:hover { border-color: var(--tml-accent); }
+            #TrueMusicLibraryConfigPage .tml-tile b { display: block; font-size: 1.7em; font-weight: 600; line-height: 1.2; }
+            #TrueMusicLibraryConfigPage .tml-tile b.tml-warn-text { color: var(--tml-warn); }
+            #TrueMusicLibraryConfigPage .tml-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(14em, 1fr)); gap: .8em; }
+            #TrueMusicLibraryConfigPage .tml-step { display: flex; gap: .7em; align-items: flex-start; }
+            #TrueMusicLibraryConfigPage .tml-step i { flex: none; font-style: normal; width: 1.8em; height: 1.8em; border-radius: 50%; display: grid; place-items: center; background: var(--tml-soft2); font-weight: 700; font-size: .85em; }
+            #TrueMusicLibraryConfigPage .tml-notice { border-left: 3px solid var(--tml-warn); padding: .4em .9em; background: rgba(240,163,58,.08); border-radius: 0 .5em .5em 0; }
+
+            /* rapport */
+            #TrueMusicLibraryConfigPage .tml-toolbar { display: flex; flex-wrap: wrap; gap: .5em; align-items: center; margin-bottom: 1em; }
+            #TrueMusicLibraryConfigPage .tml-chip { font: inherit; font-size: .9em; color: inherit; background: var(--tml-soft2); border: 0; border-radius: 99px; padding: .4em .95em; min-height: 2.3em; cursor: pointer; }
+            #TrueMusicLibraryConfigPage .tml-chip[aria-pressed="true"] { background: currentColor; }
+            #TrueMusicLibraryConfigPage .tml-chip[aria-pressed="true"] span { filter: invert(1); }
+            #TrueMusicLibraryConfigPage .tml-chip:focus-visible { outline: 2px solid var(--tml-accent); outline-offset: 2px; }
+            #TrueMusicLibraryConfigPage .tml-search { margin-left: auto; flex: 0 1 18em; min-width: 10em; font: inherit; color: inherit; background: var(--tml-card); border: 1px solid var(--tml-line); border-radius: .6em; padding: .55em .8em; }
+            #TrueMusicLibraryConfigPage .tml-report { display: flex; flex-wrap: wrap; gap: 1.5em; align-items: flex-start; }
+            #TrueMusicLibraryConfigPage .tml-report-main { flex: 999 1 34em; min-width: 0; display: flex; flex-direction: column; gap: 1em; }
+            #TrueMusicLibraryConfigPage .tml-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5em, 1fr)); gap: 1em; }
+            #TrueMusicLibraryConfigPage .tml-album { font: inherit; color: inherit; text-align: left; background: var(--tml-card); border: 1px solid var(--tml-line); border-radius: .8em; padding: .6em; display: flex; flex-direction: column; gap: .35em; cursor: pointer; min-width: 0; }
+            #TrueMusicLibraryConfigPage .tml-album:hover { border-color: rgba(127,127,127,.5); }
+            #TrueMusicLibraryConfigPage .tml-album.tml-review { border-color: var(--tml-warn); }
+            #TrueMusicLibraryConfigPage .tml-album[aria-pressed="true"] { border-color: var(--tml-accent); box-shadow: 0 0 0 1px var(--tml-accent); }
+            #TrueMusicLibraryConfigPage .tml-album:focus-visible { outline: 2px solid var(--tml-accent); outline-offset: 2px; }
+            #TrueMusicLibraryConfigPage .tml-cover { position: relative; display: grid; place-items: center; aspect-ratio: 1; width: 100%; border-radius: .5em; overflow: hidden; font-weight: 700; font-size: 1.6em; color: rgba(255,255,255,.6); margin-bottom: .2em; }
+            #TrueMusicLibraryConfigPage .tml-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+            #TrueMusicLibraryConfigPage .tml-ellipsis { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+            #TrueMusicLibraryConfigPage .tml-a-name { font-weight: 600; font-size: .95em; }
+            #TrueMusicLibraryConfigPage .tml-old { text-decoration: line-through; opacity: .6; font-size: .88em; }
+            #TrueMusicLibraryConfigPage .tml-new { font-size: .92em; }
+            #TrueMusicLibraryConfigPage .tml-tag { align-self: flex-start; font-size: .78em; border-radius: 99px; padding: .1em .65em; margin-top: .15em; background: var(--tml-soft2); }
+            #TrueMusicLibraryConfigPage .tml-tag-info { background: rgba(0,164,220,.16); color: #5cc8ef; }
+            #TrueMusicLibraryConfigPage .tml-tag-warn { background: rgba(240,163,58,.18); color: #f3b866; }
+            #TrueMusicLibraryConfigPage .tml-tag-manual { background: rgba(160,120,230,.2); color: #c3a6f5; }
+            #TrueMusicLibraryConfigPage .tml-more { align-self: center; }
+            #TrueMusicLibraryConfigPage .tml-empty { padding: 2em 1em; text-align: center; }
+
+            /* panneau de détail */
+            #TrueMusicLibraryConfigPage .tml-detail { flex: 1 1 22em; min-width: 0; position: sticky; top: 5em; max-height: calc(100vh - 6em); overflow: auto; display: flex; flex-direction: column; gap: 1em; }
+            #TrueMusicLibraryConfigPage .tml-detail-head { display: flex; gap: .9em; align-items: center; }
+            #TrueMusicLibraryConfigPage .tml-detail-head .tml-cover { width: 4.5em; flex: none; font-size: 1.1em; margin: 0; }
+            #TrueMusicLibraryConfigPage .tml-facts { display: grid; grid-template-columns: auto 1fr; gap: .35em 1em; margin: 0; font-size: .92em; }
+            #TrueMusicLibraryConfigPage .tml-facts dt { opacity: .7; }
+            #TrueMusicLibraryConfigPage .tml-facts dd { margin: 0; overflow-wrap: anywhere; }
+            #TrueMusicLibraryConfigPage .tml-section { border-top: 1px solid var(--tml-line); padding-top: 1em; display: flex; flex-direction: column; gap: .6em; }
+            #TrueMusicLibraryConfigPage .tml-field { font: inherit; color: inherit; background: var(--tml-soft); border: 1px solid var(--tml-line); border-radius: .5em; padding: .6em .75em; width: 100%; box-sizing: border-box; }
+            #TrueMusicLibraryConfigPage textarea.tml-field { resize: vertical; }
+            #TrueMusicLibraryConfigPage .tml-tracks { width: 100%; border-collapse: collapse; font-size: .88em; }
+            #TrueMusicLibraryConfigPage .tml-tracks td { padding: .35em .3em; border-bottom: 1px solid var(--tml-line); vertical-align: top; }
+            #TrueMusicLibraryConfigPage .tml-tracks td:first-child { opacity: .6; white-space: nowrap; }
+            #TrueMusicLibraryConfigPage details.tml-card > summary { cursor: pointer; font-weight: 600; }
+            #TrueMusicLibraryConfigPage .tml-chips { display: flex; flex-wrap: wrap; gap: .35em; margin: .5em 0 .8em; }
+            #TrueMusicLibraryConfigPage .tml-chips span { font-size: .85em; background: var(--tml-soft2); border-radius: 99px; padding: .15em .7em; }
+            #TrueMusicLibraryConfigPage .tml-chips span.tml-fav { background: rgba(240,163,58,.25); }
+
+            /* réglages */
+            #TrueMusicLibraryConfigPage .tml-settings { display: grid; grid-template-columns: repeat(auto-fit, minmax(24em, 1fr)); gap: 1.2em; align-items: start; }
+            #TrueMusicLibraryConfigPage .tml-q { display: flex; flex-direction: column; gap: .5em; margin-top: 1.1em; }
+            #TrueMusicLibraryConfigPage .tml-q > b { font-weight: 600; }
+            #TrueMusicLibraryConfigPage .tml-seg { display: flex; flex-wrap: wrap; gap: .45em; border: 0; margin: 0; padding: 0; }
+            #TrueMusicLibraryConfigPage .tml-seg label { position: relative; flex: 1 1 8em; cursor: pointer; }
+            #TrueMusicLibraryConfigPage .tml-seg input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+            #TrueMusicLibraryConfigPage .tml-seg label > span { display: block; height: 100%; box-sizing: border-box; padding: .55em .8em; border-radius: .6em; background: var(--tml-soft); border: 1px solid transparent; }
+            #TrueMusicLibraryConfigPage .tml-seg label > span > span { display: block; }
+            #TrueMusicLibraryConfigPage .tml-seg small { display: block; opacity: .7; font-size: .85em; }
+            #TrueMusicLibraryConfigPage .tml-seg input:checked + span { background: rgba(0,164,220,.16); border-color: var(--tml-accent); }
+            #TrueMusicLibraryConfigPage .tml-seg input:focus-visible + span { outline: 2px solid var(--tml-accent); outline-offset: 2px; }
+            #TrueMusicLibraryConfigPage .tml-order { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .4em; }
+            #TrueMusicLibraryConfigPage .tml-order li { display: flex; align-items: center; gap: .7em; background: var(--tml-soft); border-radius: .6em; padding: .3em .4em .3em .8em; }
+            #TrueMusicLibraryConfigPage .tml-order li i { font-style: normal; font-weight: 700; opacity: .6; width: 1em; }
+            #TrueMusicLibraryConfigPage .tml-order li span { flex: 1 1 auto; }
+            #TrueMusicLibraryConfigPage .tml-order button { min-height: 2.3em; min-width: 2.3em; padding: .2em; background: transparent; }
+            #TrueMusicLibraryConfigPage .tml-toggle { display: flex; align-items: center; gap: 1em; padding: .8em 0; border-top: 1px solid var(--tml-line); cursor: pointer; }
+            #TrueMusicLibraryConfigPage .tml-toggle:first-of-type { border-top: 0; }
+            #TrueMusicLibraryConfigPage .tml-toggle > span:first-child { flex: 1 1 auto; }
+            #TrueMusicLibraryConfigPage .tml-toggle small { display: block; opacity: .7; font-size: .86em; margin-top: .15em; }
+            #TrueMusicLibraryConfigPage .tml-toggle input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+            #TrueMusicLibraryConfigPage .tml-switch { flex: none; position: relative; width: 2.7em; height: 1.55em; border-radius: 99px; background: var(--tml-soft2); transition: background .2s; }
+            #TrueMusicLibraryConfigPage .tml-switch::after { content: ''; position: absolute; top: .2em; left: .2em; width: 1.15em; height: 1.15em; border-radius: 50%; background: #fff; transition: transform .2s; }
+            #TrueMusicLibraryConfigPage .tml-toggle input:checked + .tml-switch { background: var(--tml-accent); }
+            #TrueMusicLibraryConfigPage .tml-toggle input:checked + .tml-switch::after { transform: translateX(1.15em); }
+            #TrueMusicLibraryConfigPage .tml-toggle input:focus-visible + .tml-switch { outline: 2px solid var(--tml-accent); outline-offset: 2px; }
+            #TrueMusicLibraryConfigPage .tml-save { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 1em; padding: 1em 0; margin-top: 1em; }
+            @media (max-width: 40em) {
+                #TrueMusicLibraryConfigPage .tml-hero { flex-direction: column; }
+                #TrueMusicLibraryConfigPage .tml-search { margin-left: 0; flex-basis: 100%; }
+                #TrueMusicLibraryConfigPage .tml-detail { position: static; max-height: none; }
+                #TrueMusicLibraryConfigPage .tml-settings { grid-template-columns: 1fr; }
+            }
         </style>
         <div data-role="content">
             <div class="content-primary">
-                <div class="verticalSection">
+                <div class="tml-head">
                     <h2 class="sectionTitle">True Music Library</h2>
-                    <p data-i18n="intro"></p>
-                    <p id="TrueMusicLibraryStatus" class="fieldDescription"></p>
-                    <p id="tmlPersistence" class="fieldDescription"></p>
+                    <span id="tmlVersion" class="tml-version" hidden></span>
+                    <span id="tmlPill" class="tml-pill" hidden></span>
                 </div>
 
-                <!-- ============ Analyse ============ -->
-                <div class="verticalSection">
-                    <h2 class="sectionTitle" data-i18n="analyzeTitle"></h2>
-                    <p class="fieldDescription" data-i18n-html="analyzeHelp"></p>
-                    <button is="emby-button" type="button" id="btnAnalyze" class="raised button-submit emby-button"><span data-i18n="analyze"></span></button>
-                    <p id="tmlAnalysisState" class="fieldDescription"></p>
+                <div class="tml-tabs" role="tablist">
+                    <button type="button" class="tml-tab" role="tab" id="tmlTabHome" aria-controls="tmlPanelHome" aria-selected="true" data-tab="Home" data-i18n="tabHome"></button>
+                    <button type="button" class="tml-tab" role="tab" id="tmlTabReport" aria-controls="tmlPanelReport" aria-selected="false" data-tab="Report"><span data-i18n="tabReport"></span><span id="tmlReportCount" class="tml-count" hidden></span></button>
+                    <button type="button" class="tml-tab" role="tab" id="tmlTabSettings" aria-controls="tmlPanelSettings" aria-selected="false" data-tab="Settings" data-i18n="tabSettings"></button>
                 </div>
 
-                <!-- ============ Réparer / Restaurer ============ -->
-                <div class="verticalSection">
-                    <h2 class="sectionTitle" data-i18n="repairTitle"></h2>
-                    <p class="fieldDescription" data-i18n-html="repairHelp"></p>
-                    <p class="fieldDescription" data-i18n="repairAfter"></p>
-                    <button is="emby-button" type="button" id="btnRepair" class="raised button-submit emby-button"><span data-i18n="repair"></span></button>
-                    <button is="emby-button" type="button" id="btnRestore" class="raised emby-button"><span data-i18n="restore"></span></button>
+                <!-- ============ Accueil ============ -->
+                <div id="tmlPanelHome" role="tabpanel" aria-labelledby="tmlTabHome" class="tml-stack">
+                    <div id="tmlHero" class="tml-card"></div>
+                    <div id="tmlTiles" class="tml-tiles"></div>
+                    <div id="tmlSteps" class="tml-steps">
+                        <div class="tml-step"><i>1</i><span><b data-i18n="step1"></b><br><span class="tml-muted tml-small" data-i18n="step1Help"></span></span></div>
+                        <div class="tml-step"><i>2</i><span><b data-i18n="step2"></b><br><span class="tml-muted tml-small" data-i18n="step2Help"></span></span></div>
+                        <div class="tml-step"><i>3</i><span><b data-i18n="step3"></b><br><span class="tml-muted tml-small" data-i18n="step3Help"></span></span></div>
+                    </div>
                     <div id="tmlLastOperation"></div>
                 </div>
 
-                <div class="verticalSection">
-                    <div id="tmlReport"></div>
+                <!-- ============ Rapport ============ -->
+                <div id="tmlPanelReport" role="tabpanel" aria-labelledby="tmlTabReport" hidden>
+                    <div id="tmlReportEmpty" class="tml-card tml-empty" hidden>
+                        <p data-i18n="noAnalysis"></p>
+                        <button type="button" class="tml-btn tml-primary" data-action="analyze" data-i18n="analyze"></button>
+                    </div>
+                    <div id="tmlReportBody" hidden>
+                        <p id="tmlReportSummary" style="margin: 0 0 .3em; font-size: 1.1em;"></p>
+                        <p id="tmlReportMeta" class="tml-muted tml-small" style="margin: 0 0 1em;"></p>
+                        <div id="tmlReportNotes"></div>
+                        <div id="tmlLibraries" class="tml-toolbar" hidden></div>
+                        <div class="tml-toolbar">
+                            <div id="tmlFilters" class="tml-actions"></div>
+                            <input id="tmlSearch" type="search" class="tml-search" data-i18n-placeholder="search" data-i18n-aria="search" />
+                        </div>
+                        <div class="tml-report">
+                            <div class="tml-report-main">
+                                <div id="tmlGrid" class="tml-grid"></div>
+                                <button type="button" id="tmlMore" class="tml-btn tml-more" hidden></button>
+                                <details id="tmlLeaving" class="tml-card"></details>
+                            </div>
+                            <aside id="tmlDetail" class="tml-card tml-detail" aria-live="polite"></aside>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- ============ Réglages ============ -->
-                <form id="TrueMusicLibraryConfigForm" class="verticalSection">
-                    <h2 class="sectionTitle" data-i18n="settingsTitle"></h2>
+                <form id="TrueMusicLibraryConfigForm" role="tabpanel" aria-labelledby="tmlTabSettings" hidden>
+                    <p class="tml-muted" style="margin-top: 0;" data-i18n="settingsIntro"></p>
+                    <div class="tml-settings">
+                        <div class="tml-card">
+                            <h3 data-i18n="cardMain"></h3>
+                            <div class="tml-q">
+                                <b data-i18n="sourceOrderLabel"></b>
+                                <span class="tml-muted tml-small" data-i18n="sourceOrderHelp"></span>
+                                <ol id="tmlOrder" class="tml-order"></ol>
+                            </div>
+                            <fieldset class="tml-q tml-seg-wrap" style="border: 0; margin-left: 0; margin-right: 0; padding: 0;">
+                                <legend style="padding: 0; margin-bottom: .5em;"><b data-i18n="collabLabel"></b></legend>
+                                <div class="tml-seg">
+                                    <label><input type="radio" name="tmlCollab" value="Both" /><span><span data-i18n="collabBoth"></span><small data-i18n="collabBothHelp"></small></span></label>
+                                    <label><input type="radio" name="tmlCollab" value="FirstOnly" /><span><span data-i18n="collabFirst"></span><small data-i18n="collabFirstHelp"></small></span></label>
+                                </div>
+                            </fieldset>
+                            <fieldset class="tml-q" style="border: 0; margin-left: 0; margin-right: 0; padding: 0;">
+                                <legend style="padding: 0; margin-bottom: .5em;"><b data-i18n="compilationLabel"></b></legend>
+                                <div class="tml-seg">
+                                    <label><input type="radio" name="tmlCompilation" value="FolderArtist" /><span><span data-i18n="compilationFolder"></span><small data-i18n="compilationFolderHelp"></small></span></label>
+                                    <label><input type="radio" name="tmlCompilation" value="VariousArtists" /><span><span data-i18n="compilationVarious"></span><small data-i18n="compilationVariousHelp"></small></span></label>
+                                    <label><input type="radio" name="tmlCompilation" value="None" /><span><span data-i18n="compilationNone"></span><small data-i18n="compilationNoneHelp"></small></span></label>
+                                </div>
+                            </fieldset>
+                        </div>
 
-                    <div class="selectContainer">
-                        <select is="emby-select" id="selSourceOrder" data-i18n-label="sourceOrderLabel">
-                            <option value="Providers,Tags,Folder" data-i18n="orderProvidersTagsFolder"></option>
-                            <option value="Providers,Folder,Tags" data-i18n="orderProvidersFolderTags"></option>
-                            <option value="Tags,Providers,Folder" data-i18n="orderTagsProvidersFolder"></option>
-                            <option value="Tags,Folder,Providers" data-i18n="orderTagsFolderProviders"></option>
-                            <option value="Folder,Providers,Tags" data-i18n="orderFolderProvidersTags"></option>
-                            <option value="Folder,Tags,Providers" data-i18n="orderFolderTagsProviders"></option>
-                        </select>
-                        <div class="fieldDescription" data-i18n="sourceOrderHelp"></div>
-                    </div>
-                    <div class="selectContainer">
-                        <select is="emby-select" id="selCollaboration" data-i18n-label="collabLabel">
-                            <option value="Both" data-i18n="collabBoth"></option>
-                            <option value="FirstOnly" data-i18n="collabFirst"></option>
-                        </select>
-                    </div>
-                    <div class="selectContainer">
-                        <select is="emby-select" id="selCompilation" data-i18n-label="compilationLabel">
-                            <option value="FolderArtist" data-i18n="compilationFolder"></option>
-                            <option value="VariousArtists" data-i18n="compilationVarious"></option>
-                            <option value="None" data-i18n="compilationNone"></option>
-                        </select>
-                    </div>
-                    <div class="selectContainer">
-                        <select is="emby-select" id="selDisplayName" data-i18n-label="displayLabel">
-                            <option value="MusicBrainz" data-i18n="displayMusicBrainz"></option>
-                            <option value="Folder" data-i18n="displayFolder"></option>
-                            <option value="Tag" data-i18n="displayTag"></option>
-                        </select>
-                    </div>
-                    <div class="selectContainer">
-                        <select is="emby-select" id="selNonLatin" data-i18n-label="nonLatinLabel">
-                            <option value="Latin" data-i18n="nonLatinLatin"></option>
-                            <option value="Original" data-i18n="nonLatinOriginal"></option>
-                            <option value="OriginalListed" data-i18n="nonLatinListed"></option>
-                        </select>
-                        <div class="fieldDescription" data-i18n="nonLatinHelp"></div>
-                    </div>
-                    <div class="inputContainer" id="tmlOriginalScriptContainer">
-                        <label class="textareaLabel" for="txtOriginalScript" data-i18n="originalScriptLabel"></label>
-                        <textarea is="emby-textarea" id="txtOriginalScript" rows="4"></textarea>
-                        <div class="fieldDescription" data-i18n="originalScriptHelp"></div>
-                    </div>
-                    <div class="inputContainer">
-                        <input is="emby-input" id="txtVariousArtists" type="text" data-i18n-label="variousLabel" />
-                    </div>
-                    <div class="inputContainer">
-                        <label class="textareaLabel" for="txtGuestJoins" data-i18n="joinsLabel"></label>
-                        <textarea is="emby-textarea" id="txtGuestJoins" rows="4"></textarea>
-                    </div>
-                    <div class="inputContainer">
-                        <label class="textareaLabel" for="txtWhitelist" data-i18n="whitelistLabel"></label>
-                        <textarea is="emby-textarea" id="txtWhitelist" rows="6"></textarea>
-                    </div>
+                        <div class="tml-card">
+                            <h3 data-i18n="cardNames"></h3>
+                            <fieldset class="tml-q" style="border: 0; margin-left: 0; margin-right: 0; padding: 0;">
+                                <legend style="padding: 0; margin-bottom: .5em;"><b data-i18n="displayLabel"></b></legend>
+                                <div class="tml-seg">
+                                    <label><input type="radio" name="tmlDisplay" value="MusicBrainz" /><span><span data-i18n="displayMusicBrainz"></span><small data-i18n="displayMusicBrainzHelp"></small></span></label>
+                                    <label><input type="radio" name="tmlDisplay" value="Folder" /><span><span data-i18n="displayFolder"></span><small data-i18n="displayFolderHelp"></small></span></label>
+                                    <label><input type="radio" name="tmlDisplay" value="Tag" /><span><span data-i18n="displayTag"></span><small data-i18n="displayTagHelp"></small></span></label>
+                                </div>
+                            </fieldset>
+                            <fieldset class="tml-q" style="border: 0; margin-left: 0; margin-right: 0; padding: 0;">
+                                <legend style="padding: 0; margin-bottom: .5em;"><b data-i18n="nonLatinLabel"></b></legend>
+                                <div class="tml-seg">
+                                    <label><input type="radio" name="tmlNonLatin" value="Latin" /><span><span data-i18n="nonLatinLatin"></span><small>Utada Hikaru</small></span></label>
+                                    <label><input type="radio" name="tmlNonLatin" value="Original" /><span><span data-i18n="nonLatinOriginal"></span><small>宇多田ヒカル</small></span></label>
+                                    <label><input type="radio" name="tmlNonLatin" value="OriginalListed" /><span><span data-i18n="nonLatinListed"></span><small data-i18n="nonLatinListedHelp"></small></span></label>
+                                </div>
+                                <span class="tml-muted tml-small" data-i18n="nonLatinHelp"></span>
+                            </fieldset>
+                            <div class="tml-q" id="tmlOriginalScriptContainer">
+                                <label for="txtOriginalScript"><b data-i18n="originalScriptLabel"></b></label>
+                                <textarea id="txtOriginalScript" class="tml-field" rows="4"></textarea>
+                                <span class="tml-muted tml-small" data-i18n="originalScriptHelp"></span>
+                            </div>
+                        </div>
 
-                    <div class="checkboxContainer checkboxContainer-withDescription">
-                        <label class="emby-checkbox-label">
-                            <input id="chkPersistence" type="checkbox" is="emby-checkbox" />
-                            <span data-i18n="persistenceLabel"></span>
-                        </label>
-                        <div class="fieldDescription checkboxFieldDescription" data-i18n="persistenceHelp"></div>
-                    </div>
-                    <div class="checkboxContainer checkboxContainer-withDescription">
-                        <label class="emby-checkbox-label">
-                            <input id="chkAfterChanges" type="checkbox" is="emby-checkbox" />
-                            <span data-i18n="afterChangesLabel"></span>
-                        </label>
-                        <div class="fieldDescription checkboxFieldDescription" data-i18n="afterChangesHelp"></div>
-                    </div>
+                        <div class="tml-card">
+                            <h3 data-i18n="cardAuto"></h3>
+                            <label class="tml-toggle"><span><span data-i18n="persistenceLabel"></span><small data-i18n="persistenceHelp"></small></span><input id="chkPersistence" type="checkbox" role="switch" /><span class="tml-switch"></span></label>
+                            <label class="tml-toggle"><span><span data-i18n="afterChangesLabel"></span><small data-i18n="afterChangesHelp"></small></span><input id="chkAfterChanges" type="checkbox" role="switch" /><span class="tml-switch"></span></label>
+                            <label class="tml-toggle"><span><span data-i18n="rewriteLabel"></span><small data-i18n="rewriteHelp"></small></span><input id="chkRewrite" type="checkbox" role="switch" /><span class="tml-switch"></span></label>
+                            <label class="tml-toggle"><span><span data-i18n="guestsLabel"></span><small data-i18n="guestsHelp"></small></span><input id="chkHideGuests" type="checkbox" role="switch" /><span class="tml-switch"></span></label>
+                            <label class="tml-toggle"><span><span data-i18n="tabLabel"></span><small data-i18n="tabHelp"></small></span><input id="chkHideTab" type="checkbox" role="switch" /><span class="tml-switch"></span></label>
+                        </div>
 
-                    <div class="checkboxContainer checkboxContainer-withDescription">
-                        <label class="emby-checkbox-label">
-                            <input id="chkRewrite" type="checkbox" is="emby-checkbox" />
-                            <span data-i18n="rewriteLabel"></span>
-                        </label>
-                        <div class="fieldDescription checkboxFieldDescription" data-i18n="rewriteHelp"></div>
+                        <details class="tml-card">
+                            <summary data-i18n="cardAdvanced"></summary>
+                            <div class="tml-q">
+                                <label for="txtVariousArtists"><b data-i18n="variousLabel"></b></label>
+                                <input id="txtVariousArtists" type="text" class="tml-field" />
+                            </div>
+                            <div class="tml-q">
+                                <label for="txtGuestJoins"><b data-i18n="joinsLabel"></b></label>
+                                <span class="tml-muted tml-small" data-i18n="joinsHelp"></span>
+                                <textarea id="txtGuestJoins" class="tml-field" rows="4"></textarea>
+                            </div>
+                            <div class="tml-q">
+                                <label for="txtWhitelist"><b data-i18n="whitelistLabel"></b></label>
+                                <span class="tml-muted tml-small" data-i18n="whitelistHelp"></span>
+                                <textarea id="txtWhitelist" class="tml-field" rows="5"></textarea>
+                            </div>
+                        </details>
                     </div>
-
-                    <div class="checkboxContainer checkboxContainer-withDescription">
-                        <label class="emby-checkbox-label">
-                            <input id="chkHideGuests" type="checkbox" is="emby-checkbox" />
-                            <span data-i18n="guestsLabel"></span>
-                        </label>
-                        <div class="fieldDescription checkboxFieldDescription" data-i18n="guestsHelp"></div>
-                    </div>
-
-                    <div class="checkboxContainer checkboxContainer-withDescription">
-                        <label class="emby-checkbox-label">
-                            <input id="chkHideTab" type="checkbox" is="emby-checkbox" />
-                            <span data-i18n="tabLabel"></span>
-                        </label>
-                        <div class="fieldDescription checkboxFieldDescription" data-i18n="tabHelp"></div>
-                    </div>
-
-                    <div>
-                        <button is="emby-button" type="submit" class="raised button-submit block emby-button"><span data-i18n="save"></span></button>
+                    <div class="tml-save">
+                        <button type="submit" class="tml-btn tml-primary" data-i18n="save"></button>
+                        <span class="tml-muted tml-small" data-i18n="saveHelp"></span>
                     </div>
                 </form>
             </div>
@@ -171,202 +291,199 @@
             (function () {
                 var pluginId = '541fb644-193a-4692-b8a4-2593356153a7';
                 var page = document.querySelector('#TrueMusicLibraryConfigPage');
+                var PAGE_SIZE = 60;
                 var pollTimer = null;
-                var report = null;
-                var overrides = {};
-                var filter = 'changed';
+                var report = null, overrides = {}, status = null, tasks = null, lastOp = null, config = null;
+                var filter = 'changed', search = '', libIndex = 0, selected = null, shown = PAGE_SIZE;
+                var order = ['Providers', 'Tags', 'Folder'];
 
                 // ---------------------------------------------------------------- textes (français / anglais)
                 var STRINGS = {
                     fr: {
-                        intro: 'Un seul onglet « Artistes », avec seulement les artistes principaux des albums, singles et EP.',
-                        analyzeTitle: 'Analyse',
-                        analyzeHelp: 'Calcule l\'artiste principal de chaque album avec les fournisseurs de métadonnées de la bibliothèque, les tags et le dossier, dans l\'ordre choisi dans les réglages. <b>Rien n\'est modifié dans Jellyfin.</b> Le premier passage interroge MusicBrainz à une requête par seconde ; les suivants utilisent le cache.',
-                        analyze: 'Analyser',
-                        repairTitle: 'Réparer',
-                        repairHelp: 'Applique les artistes proposés par l\'analyse (refaite juste avant) : artistes d\'album, artistes des pistes, fiches renommées, fiches parasites supprimées. <b>Avant la première réparation, faites une sauvegarde Jellyfin</b> (Tableau de bord → Sauvegardes). Un instantané est enregistré avant toute écriture : « Restaurer » remet l\'état d\'avant. Aucun fichier audio n\'est modifié.',
-                        repairAfter: 'Ensuite, la médiathèque reste réparée : les scans et « Remplacer toutes les métadonnées » gardent les artistes décidés, et les nouveaux albums sont résolus après chaque scan. « Restaurer » revient sur tout, y compris sur ces changements, et arrête la persistance.',
-                        repair: 'Réparer',
-                        restore: 'Restaurer',
-                        settingsTitle: 'Réglages',
-                        collabLabel: 'Collaborations « A & B »',
-                        collabBoth: 'Les deux sont principaux : l\'album apparaît chez chacun',
-                        collabFirst: 'Premier crédité seulement (les autres dans « Apparaît sur »)',
-                        compilationLabel: 'Compilations, BO, playlists',
-                        compilationFolder: 'Artiste du dossier, sinon « Artistes variés »',
-                        compilationVarious: 'Toujours « Artistes variés »',
-                        compilationNone: 'Aucun artiste',
-                        displayLabel: 'Écriture des noms',
-                        displayMusicBrainz: 'MusicBrainz',
-                        displayFolder: 'Nom du dossier',
-                        displayTag: 'Écriture la plus fréquente dans les tags',
-                        nonLatinLabel: 'Noms non latins (japonais, chinois, coréen, cyrillique…)',
-                        nonLatinLatin: 'Transcrits en caractères latins',
-                        nonLatinOriginal: 'Écriture d\'origine',
-                        nonLatinListed: 'Écriture d\'origine pour la liste ci-dessous seulement',
-                        nonLatinHelp: 'S\'applique aux noms pris sur MusicBrainz. En caractères latins : le nom latin sous lequel l\'artiste est crédité dans la médiathèque, sinon un alias MusicBrainz (langue de la bibliothèque en priorité, puis anglais). Avec « Nom du dossier » ou « Écriture la plus fréquente dans les tags », les noms restent tels quels.',
-                        originalScriptLabel: 'Artistes qui gardent leur écriture d\'origine (un par ligne)',
-                        originalScriptHelp: 'Dans n\'importe quelle écriture : « 宇多田ヒカル » ou « Utada Hikaru » désignent la même artiste. Utilisé avec « Écriture d\'origine pour la liste ci-dessous seulement ».',
-                        sourceOrderLabel: 'Ordre des sources des artistes principaux',
-                        sourceOrderHelp: 'La première source qui donne un artiste d\'album l\'emporte. Les fournisseurs sont ceux de la bibliothèque, dans leur ordre (MusicBrainz, TheAudioDB…) ; les crédits des pistes viennent toujours de MusicBrainz quand l\'album y est reconnu.',
-                        orderProvidersTagsFolder: 'Fournisseurs → tags → dossier (recommandé)',
-                        orderProvidersFolderTags: 'Fournisseurs → dossier → tags',
-                        orderTagsProvidersFolder: 'Tags → fournisseurs → dossier',
-                        orderTagsFolderProviders: 'Tags → dossier → fournisseurs',
-                        orderFolderProvidersTags: 'Dossier → fournisseurs → tags',
-                        orderFolderTagsProviders: 'Dossier → tags → fournisseurs',
-                        variousLabel: 'Nom des compilations sans dossier artiste (vide : « Artistes variés »)',
-                        joinsLabel: 'Jointures d\'invité (une par ligne)',
-                        whitelistLabel: 'Noms à ne jamais couper (un par ligne)',
-                        persistenceLabel: 'Garder la médiathèque réparée',
-                        persistenceHelp: 'Après « Réparer » : les scans et les actualisations appliquent ces réglages, sans réseau pendant le scan ; les nouveaux albums sont résolus juste après (MusicBrainz compris). Sans effet tant que la médiathèque n\'a pas été réparée.',
-                        afterChangesLabel: 'Mettre à jour après les ajouts',
-                        afterChangesHelp: 'Quand la surveillance en temps réel de Jellyfin ajoute, retire ou relit de la musique : les nouveaux albums sont résolus et les fiches artiste en double nettoyées environ 2 minutes après le dernier changement, sans attendre le prochain scan. Demande la surveillance en temps réel sur la bibliothèque, et « Garder la médiathèque réparée ».',
-                        rewriteLabel: 'Onglet unique côté serveur',
-                        rewriteHelp: 'Une fois la médiathèque réparée, la liste « Artistes » est servie comme « Artistes de l\'album », pour tous les clients. Effet immédiat.',
-                        guestsLabel: 'Invités retirés de la recherche et des listes',
-                        guestsHelp: 'Une fois la médiathèque réparée, les artistes qui ne sont principaux d\'aucune sortie n\'apparaissent plus dans la recherche ni dans les listes d\'artistes des autres clients. Leur page reste accessible depuis leurs pistes.',
-                        tabLabel: 'Cacher l\'onglet « Artistes de l\'album » (interface web)',
-                        tabHelp: 'Une fois la médiathèque réparée, il ne montre plus que la même liste que « Artistes ». Rechargez la page web après un changement.',
-                        save: 'Enregistrer',
-                        version: 'Version {0} ({1})',
-                        persistenceActive: 'Persistance active depuis le {0} : {1} albums suivis.',
-                        persistenceUpdated: ' Décisions mises à jour le {0}.',
-                        persistenceOff: 'Persistance coupée dans les réglages : les scans ne corrigent plus rien.',
-                        persistenceInactive: 'Persistance inactive : la médiathèque n\'a pas été réparée (ou a été restaurée).',
-                        flagCompilation: 'compilation', flagCollaboration: 'collaboration', flagNoSource: 'sans source', flagLocked: 'verrouillé', flagDisagreement: 'désaccord', flagOverride: 'manuel',
-                        filterChanged: 'Modifiés', filterAll: 'Tous', filterDisagreement: 'Désaccords', filterNoSource: 'Sans source', filterCompilation: 'Compilations', filterCollaboration: 'Collaborations', filterLocked: 'Verrouillés', filterOverride: 'Manuels', filterLow: 'Confiance basse',
-                        sourceTags: 'Tags', sourceFolder: 'Dossier', sourceTrackArtists: 'Artistes des pistes', sourceOverride: 'Manuel', sourceLocked: 'Verrouillé', sourceNone: 'Aucune', sourceProvider: 'Fournisseur',
-                        statusCompleted: 'terminée', statusFailed: 'échec', statusCancelled: 'annulée', statusAborted: 'interrompue',
-                        confHigh: 'haute', confMedium: 'moyenne', confLow: 'basse',
-                        colTrack: 'Piste', colTrackArtists: 'Artistes (avant → après)', colCredit: 'Crédit',
-                        cardArtists: 'onglet « Artistes »', cardAlbumArtists: '« Artistes de l\'album » aujourd\'hui', cardAlbums: 'albums modifiés', cardTracks: 'pistes modifiées', cardDisagreements: 'désaccords',
-                        fetchers: 'Fournisseurs : {0} — sources des décisions : {1}',
-                        proposed: 'Artistes proposés ({0})',
-                        albumsCount: '{0} album(s)',
-                        leaving: 'Quittent la liste : {0} invités (fiche gardée), {1} fusionnées, {2} fiches parasites (supprimées par la réparation)',
-                        guests: 'Invités :', merged: 'Fusionnées (même artiste, autre nom) :', stray: 'Parasites :', favorite: 'favori', played: 'écouté',
-                        renamed: 'Fiches renommées ({0})',
-                        colAlbum: 'Album', colCurrent: 'Actuel', colProposed: 'Proposé', colSource: 'Source', colNotes: 'Remarques',
-                        noAlbums: 'Aucun album pour ce filtre.',
-                        noAnalysis: 'Pas encore d\'analyse.',
-                        analysisOf: 'Analyse du {0} — MusicBrainz : {1} requêtes, {2} en cache, {3} échecs.',
+                        tabHome: 'Accueil', tabReport: 'Rapport', tabSettings: 'Réglages',
+                        pillRepaired: 'Réparée · gardée à jour', pillRepairedOff: 'Réparée · plus gardée à jour', pillReady: 'Analyse prête', pillNew: 'Pas encore analysée', pillBusy: '{0} en cours',
+                        heroNewTitle: 'Commencez par une analyse',
+                        heroNewText: 'Le plugin cherche le vrai artiste principal de chaque album, avec MusicBrainz, les tags et les dossiers. Rien n\'est modifié dans Jellyfin. La première fois, comptez environ une seconde par album.',
+                        heroReadyTitle: 'L\'analyse est prête',
+                        heroReadyText: '{0} albums vont changer. L\'onglet « Artistes » passera de {1} à {2} artistes. Rien n\'a encore été modifié.',
+                        heroReadyReview: ' {0} albums sont à vérifier : les sources ne sont pas d\'accord.',
+                        heroReadyNothing: 'Rien à changer : chaque album a déjà le bon artiste.',
+                        heroBackup: 'Avant la première réparation, faites une sauvegarde de Jellyfin (Tableau de bord → Sauvegardes). Un instantané est aussi pris : « Restaurer » remet tout comme avant. Aucun fichier audio n\'est modifié.',
+                        heroDoneTitle: 'Votre médiathèque est réparée',
+                        heroDoneText: 'Les scans et « Remplacer toutes les métadonnées » gardent les bons artistes, et les nouveaux albums sont traités automatiquement.',
+                        heroDoneLeft: ' La dernière analyse trouve encore {0} albums à changer.',
+                        heroOffTitle: 'Réparée, mais plus gardée à jour',
+                        heroOffText: '« Garder la médiathèque réparée » est coupé dans les réglages : les prochains scans peuvent remettre les anciens artistes.',
+                        heroBusyText: 'Vous pouvez quitter cette page, ça continue en arrière-plan.',
+                        analyze: 'Analyser', reanalyze: 'Relancer l\'analyse', checkNow: 'Vérifier maintenant', seeReport: 'Voir le rapport', repairN: 'Réparer {0} albums', repair: 'Réparer', restore: 'Restaurer…', openSettings: 'Ouvrir les réglages',
+                        tileArtists: 'Artistes dans la liste', tileAlbums: 'Albums à changer', tileTracks: 'Pistes à changer', tileReview: 'À vérifier',
+                        step1: 'Analyser', step1Help: 'Rien n\'est modifié.', step2: 'Vérifier', step2Help: 'Le rapport montre chaque album, avant → après.', step3: 'Réparer', step3Help: '« Restaurer » remet tout comme avant.',
                         taskAnalyze: 'Analyse', taskRepair: 'Réparation', taskRestore: 'Restauration',
-                        lastRepair: 'Dernière réparation :', lastRestore: 'Dernière restauration :', lastScan: 'Dernière mise à jour après scan :', lastAdditions: 'Dernière mise à jour après des ajouts :', colon: ' : ',
+                        lastRepair: 'Dernière réparation', lastRestore: 'Dernière restauration', lastScan: 'Dernière mise à jour après un scan', lastAdditions: 'Dernière mise à jour après des ajouts',
                         lastSummary: '{0} albums, {1} pistes, {2} fiches renommées, {3} créées, {4} supprimées',
-                        skipped: ', {0} ignorés',
-                        remaining: ' ; reste à changer : {0} albums, {1} pistes',
-                        snapshot: ' (instantané {0})',
+                        skipped: ', {0} ignorés', snapshot: ' · instantané {0}',
                         errors: '{0} erreur(s) : {1}',
-                        running: '{0} en cours : {1} %',
-                        lastAnalysis: 'Dernière analyse : {0}',
-                        confirmRepair: 'Réparer la médiathèque ?\n\nD\'après la dernière analyse : {0} albums et {1} pistes modifiés, {2} fiches renommées, {3} fiches parasites ou fusionnées supprimées.\n\nAvez-vous fait une sauvegarde Jellyfin ? Un instantané permet de restaurer, mais une sauvegarde reste recommandée.',
-                        confirmRepairNoReport: 'Aucune analyse affichée : la réparation va analyser puis appliquer. Continuer ?',
-                        confirmRestore: 'Restaurer la médiathèque telle qu\'elle était avant les réparations ?\n\nLes changements faits ensuite pendant les scans sont aussi défaits, et la persistance s\'arrête jusqu\'à la prochaine réparation.',
-                        overrideLabel: 'Artistes principaux imposés (séparés par « ; ») :',
+                        taskError: '{0} : {1}',
+                        noAnalysis: 'Pas encore d\'analyse.',
+                        reportSummary: 'Après réparation : <b>{0} artistes</b> dans l\'onglet « Artistes » au lieu de {1}. <span class="tml-muted">{2} albums changent, {3} à vérifier.</span>',
+                        reportSummaryDone: '<b>{0} artistes</b> dans l\'onglet « Artistes ». <span class="tml-muted">{1} albums à changer, {2} à vérifier.</span>',
+                        reportMeta: 'Analyse du {0} · {1} albums, {2} pistes · MusicBrainz : {3} requêtes, {4} en cache, {5} échecs · sources : {6}',
+                        filterChanged: 'À changer', filterReview: 'À vérifier', filterCollaboration: 'Collaborations', filterCompilation: 'Compilations', filterOverride: 'Choix manuels', filterLocked: 'Verrouillés', filterAll: 'Tous',
+                        search: 'Chercher un album ou un artiste',
+                        more: 'Afficher plus ({0} restants)',
+                        noAlbums: 'Aucun album pour ce filtre.',
+                        tagOverride: 'Choix manuel', tagDisagreement: 'À vérifier', tagNoSource: 'Sans source', tagLocked: 'Verrouillé', tagCompilation: 'Compilation', tagCollaboration: 'Collaboration', tagRenamed: 'Nom corrigé', tagChanged: 'Modifié', tagGuests: 'Invités retirés', tagTracks: 'Pistes modifiées',
+                        detailHint: 'Cliquez sur un album pour voir ses pistes et choisir l\'artiste vous-même.',
+                        before: 'Avant', after: 'Après', chosenBy: 'Choisi par', folder: 'Dossier', confidence: 'confiance {0}',
+                        confHigh: 'haute', confMedium: 'moyenne', confLow: 'basse',
+                        sourceTags: 'les tags', sourceFolder: 'le dossier', sourceTrackArtists: 'les artistes des pistes', sourceOverride: 'vous (choix manuel)', sourceLocked: 'verrou Jellyfin', sourceNone: 'aucune source', sourceProvider: 'un fournisseur',
+                        overrideLabel: 'Choisir moi-même l\'artiste principal',
                         overridePlaceholder: 'ex. Artiste A ; Artiste B',
-                        overrideSave: 'Imposer',
-                        overrideRemove: 'Retirer le choix manuel',
+                        overrideSave: 'Imposer', overrideRemove: 'Revenir au choix automatique',
                         overrideCurrent: 'Choix manuel en place : {0}.',
-                        overrideNone: 'Choix automatique.',
-                        overrideSaved: 'Choix enregistré. Il s\'applique à la prochaine analyse et à la prochaine réparation ; une fois la médiathèque réparée, aussi au prochain scan.',
+                        overrideSaved: 'Choix enregistré. Il s\'applique à la prochaine analyse et réparation ; une fois la médiathèque réparée, aussi au prochain scan.',
                         overrideRemoved: 'Choix manuel retiré. Le choix automatique revient à la prochaine analyse, réparation ou scan.',
-                        overrideEmpty: 'Indiquez au moins un artiste.'
+                        overrideEmpty: 'Indiquez au moins un artiste.',
+                        tracks: 'Pistes ({0})',
+                        leavingTitle: 'Quittent la liste des artistes ({0})',
+                        guests: 'Invités, gardent leur fiche', merged: 'Fusionnés (même artiste, autre nom)', stray: 'Fiches en trop, supprimées par la réparation', renamed: 'Fiches renommées', proposed: 'Artistes après réparation ({0})', favorite: 'favori ou écouté',
+                        settingsIntro: 'Les choix par défaut conviennent à la plupart des médiathèques. Un changement s\'applique à la prochaine analyse et à la prochaine réparation.',
+                        cardMain: 'Qui est l\'artiste principal ?',
+                        sourceOrderLabel: 'Où chercher, dans l\'ordre',
+                        sourceOrderHelp: 'La première source qui donne un artiste d\'album l\'emporte.',
+                        srcProviders: 'Fournisseurs de la bibliothèque (MusicBrainz…)', srcTags: 'Tags des fichiers', srcFolder: 'Nom du dossier',
+                        moveUp: 'Monter', moveDown: 'Descendre',
+                        collabLabel: 'Albums à deux, « A & B »',
+                        collabBoth: 'Chez chacun', collabBothHelp: 'L\'album apparaît chez A et chez B',
+                        collabFirst: 'Premier crédité', collabFirstHelp: 'Chez A ; B dans « Apparaît sur »',
+                        compilationLabel: 'Compilations, BO, playlists',
+                        compilationFolder: 'Artiste du dossier', compilationFolderHelp: 'Sinon « Artistes variés »',
+                        compilationVarious: 'Artistes variés', compilationVariousHelp: 'Toujours',
+                        compilationNone: 'Aucun artiste', compilationNoneHelp: 'Hors de la liste',
+                        cardNames: 'Comment écrire les noms ?',
+                        displayLabel: 'Écriture des noms',
+                        displayMusicBrainz: 'Comme MusicBrainz', displayMusicBrainzHelp: 'Mr. Oizo',
+                        displayFolder: 'Comme le dossier', displayFolderHelp: 'Mr Oizo',
+                        displayTag: 'Comme les tags', displayTagHelp: 'L\'écriture la plus fréquente',
+                        nonLatinLabel: 'Noms japonais, chinois, coréens, cyrilliques…',
+                        nonLatinLatin: 'En lettres latines', nonLatinOriginal: 'Écriture d\'origine', nonLatinListed: 'Au cas par cas', nonLatinListedHelp: 'Origine pour une liste',
+                        nonLatinHelp: 'Pour les noms pris sur MusicBrainz. En lettres latines : le nom sous lequel l\'artiste est crédité dans la médiathèque, sinon un alias MusicBrainz.',
+                        originalScriptLabel: 'Artistes qui gardent leur écriture d\'origine (un par ligne)',
+                        originalScriptHelp: 'Dans n\'importe quelle écriture : « 宇多田ヒカル » ou « Utada Hikaru » désignent la même artiste.',
+                        cardAuto: 'Automatique et affichage',
+                        persistenceLabel: 'Garder la médiathèque réparée',
+                        persistenceHelp: 'Les scans et les actualisations gardent les bons artistes ; les nouveaux albums sont traités juste après.',
+                        afterChangesLabel: 'Traiter les ajouts sans attendre un scan',
+                        afterChangesHelp: 'Avec la surveillance en temps réel de la bibliothèque : environ 2 minutes après le dernier ajout.',
+                        rewriteLabel: 'Un seul onglet « Artistes » pour toutes les applis',
+                        rewriteHelp: 'Le serveur sert « Artistes » comme « Artistes de l\'album ». Effet immédiat.',
+                        guestsLabel: 'Invités retirés de la recherche',
+                        guestsHelp: 'Ils n\'apparaissent plus dans la recherche ni les listes ; leur page reste accessible depuis leurs pistes.',
+                        tabLabel: 'Cacher l\'onglet « Artistes de l\'album »',
+                        tabHelp: 'Interface web. Rechargez la page après un changement.',
+                        cardAdvanced: 'Avancé',
+                        variousLabel: 'Nom des compilations sans dossier artiste',
+                        joinsLabel: 'Mots qui annoncent un invité (un par ligne)',
+                        joinsHelp: 'ex. feat., with, vs. Ce qui suit n\'est pas l\'artiste principal.',
+                        whitelistLabel: 'Noms à ne jamais couper (un par ligne)',
+                        whitelistHelp: 'ex. Simon & Garfunkel, Earth, Wind & Fire.',
+                        save: 'Enregistrer', saveHelp: 'Les trois derniers interrupteurs agissent tout de suite.',
+                        confirmRepair: 'Réparer la médiathèque ?\n\nD\'après la dernière analyse : {0} albums et {1} pistes modifiés, {2} fiches renommées, {3} fiches en trop ou fusionnées supprimées.\n\nAvez-vous fait une sauvegarde Jellyfin ? Un instantané permet de restaurer, mais une sauvegarde reste recommandée.',
+                        confirmRepairNoReport: 'Aucune analyse : la réparation va analyser puis appliquer. Continuer ?',
+                        confirmRestore: 'Restaurer la médiathèque telle qu\'elle était avant les réparations ?\n\nLes changements faits ensuite pendant les scans sont aussi défaits, et la médiathèque n\'est plus gardée à jour jusqu\'à la prochaine réparation.'
                     },
                     en: {
-                        intro: 'A single "Artists" tab, listing only the main artists of albums, singles and EPs.',
-                        analyzeTitle: 'Analysis',
-                        analyzeHelp: 'Works out the main artist of every album from the library\'s metadata providers, the tags and the folder, in the order chosen in the settings. <b>Nothing is changed in Jellyfin.</b> The first run queries MusicBrainz at one request per second; later runs use the cache.',
-                        analyze: 'Analyze',
-                        repairTitle: 'Repair',
-                        repairHelp: 'Applies the artists proposed by the analysis (run again right before): album artists, track artists, renamed artist entries, stray entries removed. <b>Back up Jellyfin before the first repair</b> (Dashboard → Backups). A snapshot is saved before anything is written: "Restore" brings back the previous state. No audio file is changed.',
-                        repairAfter: 'Afterwards, the library stays repaired: scans and "Replace all metadata" keep the decided artists, and new albums are resolved after each scan. "Restore" undoes everything, these changes included, and stops the persistence.',
-                        repair: 'Repair',
-                        restore: 'Restore',
-                        settingsTitle: 'Settings',
-                        collabLabel: 'Collaborations "A & B"',
-                        collabBoth: 'Both are main artists: the album shows up under each of them',
-                        collabFirst: 'First credited only (the others under "Appears on")',
-                        compilationLabel: 'Compilations, soundtracks, playlists',
-                        compilationFolder: 'Folder artist, otherwise "Various Artists"',
-                        compilationVarious: 'Always "Various Artists"',
-                        compilationNone: 'No artist',
-                        displayLabel: 'Name spelling',
-                        displayMusicBrainz: 'MusicBrainz',
-                        displayFolder: 'Folder name',
-                        displayTag: 'Most frequent spelling in the tags',
-                        nonLatinLabel: 'Non-Latin names (Japanese, Chinese, Korean, Cyrillic…)',
-                        nonLatinLatin: 'Transliterated into Latin characters',
-                        nonLatinOriginal: 'Original script',
-                        nonLatinListed: 'Original script for the list below only',
-                        nonLatinHelp: 'Applies to names taken from MusicBrainz. In Latin characters: the Latin name the artist is credited under in the library, otherwise a MusicBrainz alias (library language first, then English). With "Folder name" or "Most frequent spelling in the tags", names are kept as they are.',
-                        originalScriptLabel: 'Artists who keep their original script (one per line)',
-                        originalScriptHelp: 'In any script: "宇多田ヒカル" or "Utada Hikaru" both mean the same artist. Used with "Original script for the list below only".',
-                        sourceOrderLabel: 'Order of the main artist sources',
-                        sourceOrderHelp: 'The first source that gives an album artist wins. Providers are the library\'s, in their order (MusicBrainz, TheAudioDB…); track credits still come from MusicBrainz whenever the album is identified there.',
-                        orderProvidersTagsFolder: 'Providers → tags → folder (recommended)',
-                        orderProvidersFolderTags: 'Providers → folder → tags',
-                        orderTagsProvidersFolder: 'Tags → providers → folder',
-                        orderTagsFolderProviders: 'Tags → folder → providers',
-                        orderFolderProvidersTags: 'Folder → providers → tags',
-                        orderFolderTagsProviders: 'Folder → tags → providers',
-                        variousLabel: 'Name of compilations without an artist folder (empty: "Various Artists")',
-                        joinsLabel: 'Guest join phrases (one per line)',
-                        whitelistLabel: 'Names never to split (one per line)',
-                        persistenceLabel: 'Keep the library repaired',
-                        persistenceHelp: 'After "Repair": scans and refreshes apply these settings, without network access during the scan; new albums are resolved right after (MusicBrainz included). No effect until the library has been repaired.',
-                        afterChangesLabel: 'Update after additions',
-                        afterChangesHelp: 'When Jellyfin\'s real time monitoring adds, removes or rereads music: new albums are resolved and duplicate artist entries cleaned up about 2 minutes after the last change, without waiting for the next scan. Needs real time monitoring on the library, and "Keep the library repaired".',
-                        rewriteLabel: 'Single tab on the server',
-                        rewriteHelp: 'Once the library is repaired, the "Artists" list is served as "Album Artists", for every client. Immediate effect.',
-                        guestsLabel: 'Guests removed from search and lists',
-                        guestsHelp: 'Once the library is repaired, artists who are not the main artist of any release no longer show up in search results nor in the artist lists of other clients. Their page stays reachable from their tracks.',
-                        tabLabel: 'Hide the "Album Artists" tab (web interface)',
-                        tabHelp: 'Once the library is repaired, it would only show the same list as "Artists". Reload the web page after a change.',
-                        save: 'Save',
-                        version: 'Version {0} ({1})',
-                        persistenceActive: 'Persistence active since {0}: {1} albums followed.',
-                        persistenceUpdated: ' Decisions updated on {0}.',
-                        persistenceOff: 'Persistence turned off in the settings: scans no longer fix anything.',
-                        persistenceInactive: 'Persistence inactive: the library has not been repaired (or has been restored).',
-                        flagCompilation: 'compilation', flagCollaboration: 'collaboration', flagNoSource: 'no source', flagLocked: 'locked', flagDisagreement: 'disagreement', flagOverride: 'manual',
-                        filterChanged: 'Changed', filterAll: 'All', filterDisagreement: 'Disagreements', filterNoSource: 'No source', filterCompilation: 'Compilations', filterCollaboration: 'Collaborations', filterLocked: 'Locked', filterOverride: 'Manual', filterLow: 'Low confidence',
-                        sourceTags: 'Tags', sourceFolder: 'Folder', sourceTrackArtists: 'Track artists', sourceOverride: 'Manual', sourceLocked: 'Locked', sourceNone: 'None', sourceProvider: 'Provider',
-                        statusCompleted: 'completed', statusFailed: 'failed', statusCancelled: 'cancelled', statusAborted: 'aborted',
-                        confHigh: 'high', confMedium: 'medium', confLow: 'low',
-                        colTrack: 'Track', colTrackArtists: 'Artists (before → after)', colCredit: 'Credit',
-                        cardArtists: '"Artists" tab', cardAlbumArtists: '"Album Artists" today', cardAlbums: 'albums changed', cardTracks: 'tracks changed', cardDisagreements: 'disagreements',
-                        fetchers: 'Providers: {0} — decision sources: {1}',
-                        proposed: 'Proposed artists ({0})',
-                        albumsCount: '{0} album(s)',
-                        leaving: 'Leaving the list: {0} guests (entry kept), {1} merged, {2} stray entries (removed by the repair)',
-                        guests: 'Guests:', merged: 'Merged (same artist, other name):', stray: 'Stray:', favorite: 'favorite', played: 'played',
-                        renamed: 'Renamed entries ({0})',
-                        colAlbum: 'Album', colCurrent: 'Current', colProposed: 'Proposed', colSource: 'Source', colNotes: 'Notes',
-                        noAlbums: 'No album for this filter.',
-                        noAnalysis: 'No analysis yet.',
-                        analysisOf: 'Analysis of {0} — MusicBrainz: {1} requests, {2} cached, {3} failed.',
+                        tabHome: 'Home', tabReport: 'Report', tabSettings: 'Settings',
+                        pillRepaired: 'Repaired · kept up to date', pillRepairedOff: 'Repaired · no longer kept up to date', pillReady: 'Analysis ready', pillNew: 'Not analyzed yet', pillBusy: '{0} running',
+                        heroNewTitle: 'Start with an analysis',
+                        heroNewText: 'The plugin works out the real main artist of every album, from MusicBrainz, the tags and the folders. Nothing is changed in Jellyfin. The first time, allow about one second per album.',
+                        heroReadyTitle: 'The analysis is ready',
+                        heroReadyText: '{0} albums will change. The "Artists" tab will go from {1} to {2} artists. Nothing has been changed yet.',
+                        heroReadyReview: ' {0} albums need a check: the sources disagree.',
+                        heroReadyNothing: 'Nothing to change: every album already has the right artist.',
+                        heroBackup: 'Before the first repair, back up Jellyfin (Dashboard → Backups). A snapshot is taken too: "Restore" puts everything back. No audio file is changed.',
+                        heroDoneTitle: 'Your library is repaired',
+                        heroDoneText: 'Scans and "Replace all metadata" keep the right artists, and new albums are handled automatically.',
+                        heroDoneLeft: ' The last analysis still finds {0} albums to change.',
+                        heroOffTitle: 'Repaired, but no longer kept up to date',
+                        heroOffText: '"Keep the library repaired" is turned off in the settings: the next scans may bring the old artists back.',
+                        heroBusyText: 'You can leave this page, it keeps running in the background.',
+                        analyze: 'Analyze', reanalyze: 'Analyze again', checkNow: 'Check now', seeReport: 'See the report', repairN: 'Repair {0} albums', repair: 'Repair', restore: 'Restore…', openSettings: 'Open the settings',
+                        tileArtists: 'Artists in the list', tileAlbums: 'Albums to change', tileTracks: 'Tracks to change', tileReview: 'To check',
+                        step1: 'Analyze', step1Help: 'Nothing is changed.', step2: 'Check', step2Help: 'The report shows every album, before → after.', step3: 'Repair', step3Help: '"Restore" puts everything back.',
                         taskAnalyze: 'Analysis', taskRepair: 'Repair', taskRestore: 'Restore',
-                        lastRepair: 'Last repair:', lastRestore: 'Last restore:', lastScan: 'Last update after a scan:', lastAdditions: 'Last update after additions:', colon: ': ',
+                        lastRepair: 'Last repair', lastRestore: 'Last restore', lastScan: 'Last update after a scan', lastAdditions: 'Last update after additions',
                         lastSummary: '{0} albums, {1} tracks, {2} entries renamed, {3} created, {4} removed',
-                        skipped: ', {0} skipped',
-                        remaining: '; left to change: {0} albums, {1} tracks',
-                        snapshot: ' (snapshot {0})',
+                        skipped: ', {0} skipped', snapshot: ' · snapshot {0}',
                         errors: '{0} error(s): {1}',
-                        running: '{0} running: {1} %',
-                        lastAnalysis: 'Last analysis: {0}',
-                        confirmRepair: 'Repair the library?\n\nAccording to the last analysis: {0} albums and {1} tracks changed, {2} entries renamed, {3} stray or merged entries removed.\n\nHave you backed up Jellyfin? A snapshot allows a restore, but a backup is still recommended.',
-                        confirmRepairNoReport: 'No analysis shown: the repair will analyze, then apply. Continue?',
-                        confirmRestore: 'Restore the library as it was before the repairs?\n\nThe changes made afterwards during scans are undone too, and the persistence stops until the next repair.',
-                        overrideLabel: 'Main artists to impose (separated by ";"):',
+                        taskError: '{0}: {1}',
+                        noAnalysis: 'No analysis yet.',
+                        reportSummary: 'After the repair: <b>{0} artists</b> in the "Artists" tab instead of {1}. <span class="tml-muted">{2} albums change, {3} to check.</span>',
+                        reportSummaryDone: '<b>{0} artists</b> in the "Artists" tab. <span class="tml-muted">{1} albums to change, {2} to check.</span>',
+                        reportMeta: 'Analysis of {0} · {1} albums, {2} tracks · MusicBrainz: {3} requests, {4} cached, {5} failed · sources: {6}',
+                        filterChanged: 'To change', filterReview: 'To check', filterCollaboration: 'Collaborations', filterCompilation: 'Compilations', filterOverride: 'Manual choices', filterLocked: 'Locked', filterAll: 'All',
+                        search: 'Search an album or an artist',
+                        more: 'Show more ({0} left)',
+                        noAlbums: 'No album for this filter.',
+                        tagOverride: 'Manual choice', tagDisagreement: 'To check', tagNoSource: 'No source', tagLocked: 'Locked', tagCompilation: 'Compilation', tagCollaboration: 'Collaboration', tagRenamed: 'Name fixed', tagChanged: 'Changed', tagGuests: 'Guests removed', tagTracks: 'Tracks changed',
+                        detailHint: 'Click an album to see its tracks and choose the artist yourself.',
+                        before: 'Before', after: 'After', chosenBy: 'Chosen by', folder: 'Folder', confidence: '{0} confidence',
+                        confHigh: 'high', confMedium: 'medium', confLow: 'low',
+                        sourceTags: 'the tags', sourceFolder: 'the folder', sourceTrackArtists: 'the track artists', sourceOverride: 'you (manual choice)', sourceLocked: 'Jellyfin lock', sourceNone: 'no source', sourceProvider: 'a provider',
+                        overrideLabel: 'Choose the main artist myself',
                         overridePlaceholder: 'e.g. Artist A; Artist B',
-                        overrideSave: 'Impose',
-                        overrideRemove: 'Remove the manual choice',
+                        overrideSave: 'Impose', overrideRemove: 'Back to the automatic choice',
                         overrideCurrent: 'Manual choice in place: {0}.',
-                        overrideNone: 'Automatic choice.',
-                        overrideSaved: 'Choice saved. It applies at the next analysis and the next repair; once the library is repaired, at the next scan too.',
+                        overrideSaved: 'Choice saved. It applies at the next analysis and repair; once the library is repaired, at the next scan too.',
                         overrideRemoved: 'Manual choice removed. The automatic choice comes back at the next analysis, repair or scan.',
-                        overrideEmpty: 'Enter at least one artist.'
+                        overrideEmpty: 'Enter at least one artist.',
+                        tracks: 'Tracks ({0})',
+                        leavingTitle: 'Leaving the artist list ({0})',
+                        guests: 'Guests, keep their entry', merged: 'Merged (same artist, other name)', stray: 'Extra entries, removed by the repair', renamed: 'Renamed entries', proposed: 'Artists after the repair ({0})', favorite: 'favorite or played',
+                        settingsIntro: 'The defaults suit most libraries. A change applies at the next analysis and the next repair.',
+                        cardMain: 'Who is the main artist?',
+                        sourceOrderLabel: 'Where to look, in order',
+                        sourceOrderHelp: 'The first source that gives an album artist wins.',
+                        srcProviders: 'Library providers (MusicBrainz…)', srcTags: 'File tags', srcFolder: 'Folder name',
+                        moveUp: 'Move up', moveDown: 'Move down',
+                        collabLabel: 'Albums by two, "A & B"',
+                        collabBoth: 'Under each', collabBothHelp: 'The album shows up under A and B',
+                        collabFirst: 'First credited', collabFirstHelp: 'Under A; B in "Appears on"',
+                        compilationLabel: 'Compilations, soundtracks, playlists',
+                        compilationFolder: 'Folder artist', compilationFolderHelp: 'Otherwise "Various Artists"',
+                        compilationVarious: 'Various Artists', compilationVariousHelp: 'Always',
+                        compilationNone: 'No artist', compilationNoneHelp: 'Out of the list',
+                        cardNames: 'How to write the names?',
+                        displayLabel: 'Name spelling',
+                        displayMusicBrainz: 'As MusicBrainz', displayMusicBrainzHelp: 'Mr. Oizo',
+                        displayFolder: 'As the folder', displayFolderHelp: 'Mr Oizo',
+                        displayTag: 'As the tags', displayTagHelp: 'The most frequent spelling',
+                        nonLatinLabel: 'Japanese, Chinese, Korean, Cyrillic… names',
+                        nonLatinLatin: 'In Latin letters', nonLatinOriginal: 'Original script', nonLatinListed: 'Case by case', nonLatinListedHelp: 'Original for a list',
+                        nonLatinHelp: 'For names taken from MusicBrainz. In Latin letters: the name the artist is credited under in the library, otherwise a MusicBrainz alias.',
+                        originalScriptLabel: 'Artists who keep their original script (one per line)',
+                        originalScriptHelp: 'In any script: "宇多田ヒカル" or "Utada Hikaru" both mean the same artist.',
+                        cardAuto: 'Automatic and display',
+                        persistenceLabel: 'Keep the library repaired',
+                        persistenceHelp: 'Scans and refreshes keep the right artists; new albums are handled right after.',
+                        afterChangesLabel: 'Handle additions without waiting for a scan',
+                        afterChangesHelp: 'With the library\'s real time monitoring: about 2 minutes after the last addition.',
+                        rewriteLabel: 'A single "Artists" tab for every app',
+                        rewriteHelp: 'The server serves "Artists" as "Album Artists". Immediate effect.',
+                        guestsLabel: 'Guests removed from search',
+                        guestsHelp: 'They no longer show up in search or lists; their page stays reachable from their tracks.',
+                        tabLabel: 'Hide the "Album Artists" tab',
+                        tabHelp: 'Web interface. Reload the page after a change.',
+                        cardAdvanced: 'Advanced',
+                        variousLabel: 'Name of compilations without an artist folder',
+                        joinsLabel: 'Words that announce a guest (one per line)',
+                        joinsHelp: 'e.g. feat., with, vs. What follows is not the main artist.',
+                        whitelistLabel: 'Names never to split (one per line)',
+                        whitelistHelp: 'e.g. Simon & Garfunkel, Earth, Wind & Fire.',
+                        save: 'Save', saveHelp: 'The last three switches take effect right away.',
+                        confirmRepair: 'Repair the library?\n\nAccording to the last analysis: {0} albums and {1} tracks changed, {2} entries renamed, {3} extra or merged entries removed.\n\nHave you backed up Jellyfin? A snapshot allows a restore, but a backup is still recommended.',
+                        confirmRepairNoReport: 'No analysis: the repair will analyze, then apply. Continue?',
+                        confirmRestore: 'Restore the library as it was before the repairs?\n\nThe changes made afterwards during scans are undone too, and the library is no longer kept up to date until the next repair.'
                     }
                 };
                 var LANG = /^fr/i.test(document.documentElement.lang || navigator.language || '') ? 'fr' : 'en';
@@ -380,19 +497,15 @@
 
                 function translatePage() {
                     page.querySelectorAll('[data-i18n]').forEach(function (e) { e.textContent = t(e.getAttribute('data-i18n')); });
-                    page.querySelectorAll('[data-i18n-html]').forEach(function (e) { e.innerHTML = t(e.getAttribute('data-i18n-html')); });
-                    page.querySelectorAll('[data-i18n-label]').forEach(function (e) {
-                        var text = t(e.getAttribute('data-i18n-label'));
-                        e.setAttribute('label', text);
-                        // Champs déjà construits par Jellyfin : leur étiquette est un élément voisin.
-                        var label = e.parentNode && e.parentNode.querySelector('label');
-                        if (label && label !== e) { label.textContent = text; }
-                    });
+                    page.querySelectorAll('[data-i18n-placeholder]').forEach(function (e) { e.setAttribute('placeholder', t(e.getAttribute('data-i18n-placeholder'))); });
+                    page.querySelectorAll('[data-i18n-aria]').forEach(function (e) { e.setAttribute('aria-label', t(e.getAttribute('data-i18n-aria'))); });
                 }
 
                 translatePage();
 
                 // ---------------------------------------------------------------- outils
+                function $(selector) { return page.querySelector(selector); }
+
                 function esc(s) {
                     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
                         return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -403,180 +516,408 @@
 
                 function flags(value) { return String(value || '').split(',').map(function (f) { return f.trim(); }).filter(function (f) { return f && f !== 'None'; }); }
 
-                function date(value) { return new Date(value).toLocaleString(LANG === 'fr' ? 'fr-FR' : undefined); }
+                function has(a, flag) { return flags(a.Flags).indexOf(flag) >= 0; }
 
-                var FILTERS = ['changed', 'all', 'Disagreement', 'NoSource', 'Compilation', 'Collaboration', 'Override', 'Locked', 'low'];
+                function date(value) { return new Date(value).toLocaleString(LANG === 'fr' ? 'fr-FR' : undefined, { dateStyle: 'medium', timeStyle: 'short' }); }
 
-                function filterLabel(f) { return t('filter' + f.charAt(0).toUpperCase() + f.slice(1)); }
+                function icon(path) { return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + path + '</svg>'; }
 
-                function sourceLabel(a) { return a.Source === 'Provider' ? (a.SourceName || t('sourceProvider')) : t('source' + a.Source); }
+                var ICONS = {
+                    ok: '<path d="M20 6 9 17l-5-5"/>',
+                    warn: '<path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>',
+                    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+                    busy: '<path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/>',
+                    up: '<path d="m18 15-6-6-6 6"/>',
+                    down: '<path d="m6 9 6 6 6-6"/>'
+                };
 
-                function matches(a) {
-                    if (filter === 'all') { return true; }
-                    if (filter === 'changed') { return a.Changed || a.Tracks.some(function (x) { return x.Changed; }); }
-                    if (filter === 'low') { return a.Confidence === 'Low'; }
-                    return flags(a.Flags).indexOf(filter) >= 0;
+                function isReview(a) { return has(a, 'Disagreement') || has(a, 'NoSource'); }
+
+                function tracksChanged(a) { return a.Tracks.some(function (x) { return x.Changed; }); }
+
+                function allLibraries(fn) { return (report ? report.Libraries : []).reduce(function (sum, l) { return sum + fn(l); }, 0); }
+
+                function reviewCount(lib) { return lib.Albums.filter(isReview).length; }
+
+                function isChanged(a) { return a.Changed || tracksChanged(a); }
+
+                function changedCount(lib) { return lib.Albums.filter(isChanged).length; }
+
+                function coverColor(text) {
+                    var h = 0;
+                    for (var i = 0; i < text.length; i++) { h = (h * 31 + text.charCodeAt(i)) % 360; }
+                    return 'hsl(' + h + ', 30%, 30%)';
+                }
+
+                function initials(text) {
+                    var words = String(text || '?').replace(/[^\p{L}\p{N}\s]/gu, ' ').trim().split(/\s+/).filter(function (w) { return w; });
+                    if (words.length === 0) { return '♪'; }
+                    return (words[0].charAt(0) + (words[1] ? words[1].charAt(0) : '')).toUpperCase();
+                }
+
+                function cover(a, size) {
+                    var url = ApiClient.getUrl('Items/' + a.Id + '/Images/Primary', { fillWidth: size, fillHeight: size, quality: 90 });
+                    return '<span class="tml-cover" style="background:' + coverColor(a.Name || '') + '" aria-hidden="true">' + esc(initials(a.Name))
+                        + '<img loading="lazy" alt="" src="' + esc(url) + '" /></span>';
+                }
+
+                // Les pochettes absentes laissent voir les initiales.
+                page.addEventListener('error', function (e) { if (e.target.tagName === 'IMG' && e.target.closest('.tml-cover')) { e.target.remove(); } }, true);
+
+                // ---------------------------------------------------------------- onglets
+                function showTab(name) {
+                    page.querySelectorAll('.tml-tab').forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-tab') === name ? 'true' : 'false'); });
+                    $('#tmlPanelHome').hidden = name !== 'Home';
+                    $('#tmlPanelReport').hidden = name !== 'Report';
+                    $('#TrueMusicLibraryConfigForm').hidden = name !== 'Settings';
+                }
+
+                page.querySelector('.tml-tabs').addEventListener('click', function (e) {
+                    var tab = e.target.closest('[data-tab]');
+                    if (tab) { showTab(tab.getAttribute('data-tab')); }
+                });
+
+                page.querySelector('.tml-tabs').addEventListener('keydown', function (e) {
+                    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') { return; }
+                    var tabs = Array.prototype.slice.call(page.querySelectorAll('.tml-tab'));
+                    var i = tabs.indexOf(document.activeElement);
+                    if (i < 0) { return; }
+                    var next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+                    next.focus();
+                    showTab(next.getAttribute('data-tab'));
+                });
+
+                // ---------------------------------------------------------------- état général
+                function running() {
+                    if (!tasks) { return null; }
+                    return ['analyze', 'repair', 'restore'].filter(function (k) { var x = tasks[k]; return x && (x.state === 'Running' || x.state === 'Cancelling'); })[0] || null;
+                }
+
+                function taskLabel(k) { return t('task' + k.charAt(0).toUpperCase() + k.slice(1)); }
+
+                function state() {
+                    var p = (status && status.persistence) || {};
+                    if (running()) { return 'busy'; }
+                    if (p.active) { return 'done'; }
+                    if (p.since) { return 'off'; }
+                    return report ? 'ready' : 'new';
+                }
+
+                function repaired() { return !!(status && status.persistence && status.persistence.since); }
+
+                function totals() {
+                    return {
+                        albums: allLibraries(changedCount),
+                        tracks: allLibraries(function (l) { return l.Summary.ChangedTracks; }),
+                        before: allLibraries(function (l) { return l.Summary.CurrentArtistsTab; }),
+                        after: allLibraries(function (l) { return l.Summary.ProposedArtists.length; }),
+                        review: allLibraries(reviewCount)
+                    };
+                }
+
+                function button(action, label, primary, extra) {
+                    return '<button type="button" class="tml-btn' + (primary ? ' tml-primary' : '') + (extra || '') + '" data-action="' + action + '">' + esc(label) + '</button>';
+                }
+
+                function renderHeader() {
+                    var s = state();
+                    var pill = $('#tmlPill');
+                    var map = { busy: ['tml-busy', t('pillBusy', running() ? taskLabel(running()) : '')], done: ['tml-ok', t('pillRepaired')], off: ['tml-warn', t('pillRepairedOff')], ready: ['tml-warn', t('pillReady')], 'new': ['', t('pillNew')] };
+                    pill.className = 'tml-pill ' + map[s][0];
+                    pill.textContent = map[s][1];
+                    pill.hidden = !status;
+                    if (status) { $('#tmlVersion').textContent = String(status.version).replace(/\.0$/, '') + ' · ' + status.target; $('#tmlVersion').hidden = false; }
+                    var count = $('#tmlReportCount');
+                    var tot = totals();
+                    count.textContent = tot.albums;
+                    count.hidden = !report || tot.albums === 0;
+                }
+
+                function renderHome() {
+                    var s = state();
+                    var tot = totals();
+                    var canRestore = tasks && tasks.canRestore;
+                    var busy = !!running();
+                    var restore = canRestore ? button('restore', t('restore'), false, ' tml-ghost') : '';
+                    var html;
+                    if (s === 'busy') {
+                        var k = running();
+                        var progress = Math.round(tasks[k].progress || 0);
+                        html = heroLayout('tml-busy', ICONS.busy, t('pillBusy', taskLabel(k)) + ' · ' + progress + ' %',
+                            '<div class="tml-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + progress + '"><span style="width:' + progress + '%"></span></div>'
+                            + '<p class="tml-muted">' + esc(t('heroBusyText')) + '</p>');
+                    } else if (s === 'done') {
+                        var left = report && tot.albums > 0;
+                        html = heroLayout('tml-ok', ICONS.ok, t('heroDoneTitle'),
+                            '<p class="tml-muted">' + esc(t('heroDoneText') + (left ? t('heroDoneLeft', tot.albums) : '')) + '</p>'
+                            + '<div class="tml-actions">' + (left ? button('repair', t('repairN', tot.albums), true) : '') + button('analyze', t('checkNow'), !left)
+                            + (report ? button('report', t('seeReport')) : '') + restore + '</div>');
+                    } else if (s === 'off') {
+                        html = heroLayout('tml-warn', ICONS.warn, t('heroOffTitle'),
+                            '<p class="tml-muted">' + esc(t('heroOffText')) + '</p>'
+                            + '<div class="tml-actions">' + button('settings', t('openSettings'), true) + (report ? button('report', t('seeReport')) : '') + restore + '</div>');
+                    } else if (s === 'ready') {
+                        var text = tot.albums > 0 ? t('heroReadyText', tot.albums, tot.before, tot.after) + (tot.review ? t('heroReadyReview', tot.review) : '') : t('heroReadyNothing');
+                        html = heroLayout('tml-busy', ICONS.search, t('heroReadyTitle'),
+                            '<p class="tml-muted">' + esc(text) + '</p>'
+                            + (tot.albums > 0 ? '<p class="tml-notice tml-small">' + esc(t('heroBackup')) + '</p>' : '')
+                            + '<div class="tml-actions">' + (tot.albums > 0 ? button('repair', t('repairN', tot.albums), true) : '') + button('report', t('seeReport'), tot.albums === 0)
+                            + button('analyze', t('reanalyze'), false, ' tml-ghost') + restore + '</div>');
+                    } else {
+                        html = heroLayout('', ICONS.search, t('heroNewTitle'),
+                            '<p class="tml-muted">' + esc(t('heroNewText')) + '</p>'
+                            + '<div class="tml-actions">' + button('analyze', t('analyze'), true) + restore + '</div>');
+                    }
+                    $('#tmlHero').innerHTML = html;
+                    $('#tmlHero').querySelectorAll('button').forEach(function (b) { if (busy && b.getAttribute('data-action') !== 'report') { b.disabled = true; } });
+
+                    var tiles = $('#tmlTiles');
+                    tiles.hidden = !report || s === 'new';
+                    if (!tiles.hidden) {
+                        tiles.innerHTML = '<div class="tml-tile"><span class="tml-muted tml-small">' + esc(t('tileArtists')) + '</span><b>' + (repaired() || tot.before === tot.after ? tot.after : tot.before + ' <span class="tml-muted">→</span> ' + tot.after) + '</b></div>'
+                            + '<button type="button" class="tml-tile" data-action="filter" data-filter="changed"><span class="tml-muted tml-small">' + esc(t('tileAlbums')) + '</span><b>' + tot.albums + '</b></button>'
+                            + '<div class="tml-tile"><span class="tml-muted tml-small">' + esc(t('tileTracks')) + '</span><b>' + tot.tracks + '</b></div>'
+                            + '<button type="button" class="tml-tile" data-action="filter" data-filter="review"><span class="tml-muted tml-small">' + esc(t('tileReview')) + '</span><b class="' + (tot.review ? 'tml-warn-text' : '') + '">' + tot.review + '</b></button>';
+                    }
+                    $('#tmlSteps').hidden = s === 'done' || s === 'off';
+
+                    var errors = [];
+                    ['analyze', 'repair', 'restore'].forEach(function (k) {
+                        var x = tasks && tasks[k];
+                        if (x && x.lastStatus && x.lastStatus !== 'Completed' && x.lastError) { errors.push(t('taskError', taskLabel(k), x.lastError)); }
+                    });
+                    var op = '';
+                    if (lastOp) {
+                        var label = t({ Restore: 'lastRestore', Scan: 'lastScan', Additions: 'lastAdditions' }[lastOp.Operation] || 'lastRepair');
+                        op = '<p class="tml-muted tml-small" style="margin:0">' + esc(label + ' · ' + date(lastOp.FinishedAt || lastOp.StartedAt) + ' · '
+                            + t('lastSummary', lastOp.AlbumsUpdated, lastOp.TracksUpdated, lastOp.ArtistsRenamed, lastOp.ArtistsCreated, lastOp.ArtistsDeleted)
+                            + (lastOp.Skipped ? t('skipped', lastOp.Skipped) : '') + (lastOp.SnapshotId ? t('snapshot', lastOp.SnapshotId) : '')) + '</p>';
+                        if (lastOp.Errors && lastOp.Errors.length) { errors.push(t('errors', lastOp.Errors.length, lastOp.Errors.slice(0, 5).join(' ; '))); }
+                    }
+                    $('#tmlLastOperation').innerHTML = op + errors.map(function (e) { return '<p class="tml-notice tml-small">' + esc(e) + '</p>'; }).join('');
+                }
+
+                function heroLayout(tone, path, title, body) {
+                    return '<div class="tml-hero"><span class="tml-hero-icon ' + tone + '">' + icon(path) + '</span>'
+                        + '<div class="tml-hero-body"><h3>' + esc(title) + '</h3>' + body + '</div></div>';
                 }
 
                 // ---------------------------------------------------------------- rapport
-                function renderOverride(a) {
-                    var current = overrides[a.Id];
-                    return '<div class="tml-override" data-album="' + esc(a.Id) + '">'
-                        + '<span>' + esc(t('overrideLabel')) + '</span>'
-                        + '<input type="text" value="' + esc(current ? current.MainArtists.join(' ; ') : '') + '" placeholder="' + esc(t('overridePlaceholder')) + '" />'
-                        + '<button is="emby-button" type="button" class="raised emby-button" data-override="save">' + esc(t('overrideSave')) + '</button>'
-                        + (current ? '<button is="emby-button" type="button" class="emby-button" data-override="remove">' + esc(t('overrideRemove')) + '</button>' : '')
-                        + '<small class="fieldDescription" data-override-status>' + esc(current ? t('overrideCurrent', current.MainArtists.join(', ')) : t('overrideNone')) + '</small>'
+                var FILTERS = [
+                    { id: 'changed', test: isChanged },
+                    { id: 'review', test: isReview },
+                    { id: 'collaboration', test: function (a) { return has(a, 'Collaboration'); } },
+                    { id: 'compilation', test: function (a) { return has(a, 'Compilation'); } },
+                    { id: 'override', test: function (a) { return has(a, 'Override') || !!overrides[a.Id]; } },
+                    { id: 'locked', test: function (a) { return has(a, 'Locked'); } },
+                    { id: 'all', test: function () { return true; } }
+                ];
+
+                function library() { return report && report.Libraries[libIndex]; }
+
+                function filterTest(id) { return FILTERS.filter(function (f) { return f.id === id; })[0].test; }
+
+                function matchesSearch(a) {
+                    if (!search) { return true; }
+                    var text = [a.Name, a.Path, (a.CurrentAlbumArtists || []).join(' '), names(a.MainArtists)].join(' ').toLowerCase();
+                    return text.indexOf(search) >= 0;
+                }
+
+                function visibleAlbums() {
+                    var lib = library();
+                    if (!lib) { return []; }
+                    var test = filterTest(filter);
+                    return lib.Albums.filter(function (a) { return test(a) && matchesSearch(a); });
+                }
+
+                function sourceLabel(a) { return a.Source === 'Provider' ? (a.SourceName || t('sourceProvider')) : t('source' + a.Source); }
+
+                function simplified(text) { return String(text || '').toLowerCase().replace(/[^\p{L}\p{N}]/gu, ''); }
+
+                // Les artistes proposés sont tous déjà là : seuls des invités partent.
+                function guestsRemoved(a) {
+                    var before = (a.CurrentAlbumArtists || []).map(simplified);
+                    var after = (a.MainArtists || []).map(function (x) { return simplified(x.Name || x); });
+                    return after.length < before.length && after.every(function (n) { return before.indexOf(n) >= 0; });
+                }
+
+                function cardTag(a) {
+                    if (overrides[a.Id] || has(a, 'Override')) { return ['manual', t('tagOverride')]; }
+                    if (has(a, 'Disagreement')) { return ['warn', t('tagDisagreement')]; }
+                    if (has(a, 'NoSource')) { return ['warn', t('tagNoSource')]; }
+                    if (has(a, 'Locked')) { return ['', t('tagLocked')]; }
+                    if (has(a, 'Compilation')) { return ['info', t('tagCompilation')]; }
+                    if (has(a, 'Collaboration')) { return ['info', t('tagCollaboration')]; }
+                    if (a.Changed && simplified((a.CurrentAlbumArtists || []).join('')) === simplified(names(a.MainArtists).replace(/, /g, ''))) { return ['info', t('tagRenamed')]; }
+                    if (a.Changed && guestsRemoved(a)) { return ['info', t('tagGuests')]; }
+                    if (a.Changed) { return ['info', t('tagChanged')]; }
+                    if (tracksChanged(a)) { return ['info', t('tagTracks')]; }
+                    return ['', sourceLabel(a)];
+                }
+
+                function albumCard(a) {
+                    var tag = cardTag(a);
+                    var after = names(a.MainArtists);
+                    var before = (a.CurrentAlbumArtists || []).join(', ');
+                    return '<button type="button" class="tml-album' + (isReview(a) ? ' tml-review' : '') + '" data-album="' + esc(a.Id) + '" aria-pressed="' + (selected === a.Id) + '">'
+                        + cover(a, 240)
+                        + '<span class="tml-a-name tml-ellipsis" title="' + esc(a.Name) + '">' + esc(a.Name) + '</span>'
+                        + (a.Changed
+                            ? '<span class="tml-old tml-ellipsis" title="' + esc(before) + '">' + esc(before || '—') + '</span><span class="tml-new tml-ellipsis" title="' + esc(after) + '">' + esc(after || '—') + '</span>'
+                            : '<span class="tml-new tml-ellipsis tml-muted" title="' + esc(after) + '">' + esc(after || '—') + '</span>')
+                        + '<span class="tml-tag' + (tag[0] ? ' tml-tag-' + tag[0] : '') + '">' + esc(tag[1]) + '</span>'
+                        + '</button>';
+                }
+
+                function renderGrid() {
+                    var list = visibleAlbums();
+                    $('#tmlGrid').innerHTML = list.length
+                        ? list.slice(0, shown).map(albumCard).join('')
+                        : '<p class="tml-muted tml-empty" style="grid-column: 1 / -1">' + esc(t('noAlbums')) + '</p>';
+                    var more = $('#tmlMore');
+                    more.hidden = list.length <= shown;
+                    more.textContent = t('more', list.length - shown);
+                }
+
+                function renderFilters() {
+                    var lib = library();
+                    $('#tmlFilters').innerHTML = FILTERS.map(function (f) {
+                        var n = lib.Albums.filter(f.test).length;
+                        if (n === 0 && f.id !== 'changed' && f.id !== 'all' && f.id !== filter) { return ''; }
+                        return '<button type="button" class="tml-chip" data-filter="' + f.id + '" aria-pressed="' + (filter === f.id) + '"><span>' + esc(t('filter' + f.id.charAt(0).toUpperCase() + f.id.slice(1))) + ' · ' + n + '</span></button>';
+                    }).join('');
+                }
+
+                function renderLeaving() {
+                    var s = library().Summary;
+                    var group = function (title, list, text) {
+                        if (!list.length) { return ''; }
+                        return '<b class="tml-small">' + esc(title) + '</b><div class="tml-chips">' + list.map(function (r) {
+                            var fav = r.Favorites || r.Played;
+                            return '<span' + (fav ? ' class="tml-fav" title="' + esc(t('favorite')) + '"' : '') + '>' + esc(text(r)) + '</span>';
+                        }).join('') + '</div>';
+                    };
+                    var removed = s.Removed;
+                    $('#tmlLeaving').innerHTML = '<summary>' + esc(t('leavingTitle', removed.length)) + '</summary><div style="margin-top: .8em">'
+                        + group(t('guests'), removed.filter(function (r) { return r.Fate === 'Hidden'; }), function (r) { return r.Name; })
+                        + group(t('merged'), removed.filter(function (r) { return r.Fate === 'Merged'; }), function (r) { return r.Name + ' → ' + r.Into; })
+                        + group(t('stray'), removed.filter(function (r) { return r.Fate === 'Deleted'; }), function (r) { return r.Name; })
+                        + group(t('renamed'), s.Renames, function (r) { return r.From + ' → ' + r.To; })
+                        + group(t('proposed', s.ProposedArtists.length), s.ProposedArtists, function (r) { return r.Name; })
                         + '</div>';
                 }
 
-                function renderTracks(a) {
-                    var rows = a.Tracks.map(function (x) {
-                        var cur = (x.CurrentArtists || []).join(' ; ');
+                function findAlbum(id) {
+                    var found = null;
+                    (report ? report.Libraries : []).forEach(function (l) { l.Albums.forEach(function (x) { if (x.Id === id) { found = x; } }); });
+                    return found;
+                }
+
+                function renderDetail(message) {
+                    var el = $('#tmlDetail');
+                    var a = selected && findAlbum(selected);
+                    if (!a) { el.innerHTML = '<p class="tml-muted" style="margin:0">' + esc(t('detailHint')) + '</p>'; return; }
+                    var current = overrides[a.Id];
+                    var tag = cardTag(a);
+                    var tracks = a.Tracks.map(function (x) {
+                        var cur = (x.CurrentArtists || []).join(', ');
                         var next = (x.Artists || []).join(', ');
-                        return '<tr><td>' + esc((x.Disc ? x.Disc + '.' : '') + (x.Number || '')) + '</td><td>' + esc(x.Name) + '</td>'
-                            + '<td>' + (!x.Changed ? '<span class="tml-same">' + esc(next) + '</span>' : '<span class="tml-old">' + esc(cur) + '</span><br><span class="tml-new">' + esc(next) + '</span>') + '</td>'
-                            + '<td>' + esc(x.CreditSource) + '</td></tr>';
+                        return '<tr><td>' + esc((x.Disc ? x.Disc + '.' : '') + (x.Number || '')) + '</td><td>' + esc(x.Name) + '</td><td>'
+                            + (x.Changed && cur !== next ? '<span class="tml-old">' + esc(cur) + '</span><br>' + esc(next) : '<span class="tml-muted">' + esc(next) + '</span>') + '</td></tr>';
                     }).join('');
-                    return renderOverride(a)
-                        + '<table class="tml-table"><thead><tr><th>#</th><th>' + esc(t('colTrack')) + '</th><th>' + esc(t('colTrackArtists')) + '</th><th>' + esc(t('colCredit')) + '</th></tr></thead><tbody>' + rows + '</tbody></table>';
-                }
-
-                function chip(r, text) {
-                    var title = (r.Favorites ? t('favorite') + ' ' : '') + (r.Played ? t('played') : '');
-                    return '<span class="' + (r.Favorites || r.Played ? 'tml-warn' : '') + '" title="' + esc(title) + '">' + esc(text) + '</span>';
-                }
-
-                function renderLibrary(lib, index) {
-                    var s = lib.Summary;
-                    var hidden = s.Removed.filter(function (r) { return r.Fate === 'Hidden'; });
-                    var merged = s.Removed.filter(function (r) { return r.Fate === 'Merged'; });
-                    var deleted = s.Removed.filter(function (r) { return r.Fate === 'Deleted'; });
-                    var html = '<h3>' + esc(lib.Name) + '</h3>'
-                        + '<div class="tml-cards">'
-                        + '<div class="tml-card"><b>' + s.CurrentArtistsTab + ' → ' + s.ProposedArtists.length + '</b>' + esc(t('cardArtists')) + '</div>'
-                        + '<div class="tml-card"><b>' + s.CurrentAlbumArtistsTab + '</b>' + esc(t('cardAlbumArtists')) + '</div>'
-                        + '<div class="tml-card"><b>' + s.ChangedAlbums + ' / ' + s.Albums + '</b>' + esc(t('cardAlbums')) + '</div>'
-                        + '<div class="tml-card"><b>' + s.ChangedTracks + ' / ' + s.Tracks + '</b>' + esc(t('cardTracks')) + '</div>'
-                        + '<div class="tml-card"><b>' + (s.ByFlag.Disagreement || 0) + '</b>' + esc(t('cardDisagreements')) + '</div>'
+                    el.innerHTML = '<div class="tml-detail-head">' + cover(a, 160) + '<div style="min-width:0"><b style="display:block">' + esc(a.Name) + '</b>'
+                        + '<span class="tml-tag' + (tag[0] ? ' tml-tag-' + tag[0] : '') + '">' + esc(tag[1]) + '</span></div></div>'
+                        + '<dl class="tml-facts">'
+                        + '<dt>' + esc(t('before')) + '</dt><dd>' + esc((a.CurrentAlbumArtists || []).join(', ') || '—') + '</dd>'
+                        + '<dt>' + esc(t('after')) + '</dt><dd><b>' + esc(names(a.MainArtists) || '—') + '</b></dd>'
+                        + '<dt>' + esc(t('chosenBy')) + '</dt><dd>' + esc(sourceLabel(a) + ' · ' + t('confidence', t('conf' + a.Confidence))) + '</dd>'
+                        + '<dt>' + esc(t('folder')) + '</dt><dd class="tml-small">' + esc(a.Path) + '</dd>'
+                        + '</dl>'
+                        + ((a.Notes || []).length ? '<div class="tml-small tml-muted">' + a.Notes.map(function (n) { return '<div>' + esc(n) + '</div>'; }).join('') + '</div>' : '')
+                        + '<div class="tml-section">'
+                        + '<label for="tmlOverride" class="tml-small"><b>' + esc(t('overrideLabel')) + '</b></label>'
+                        + '<input id="tmlOverride" type="text" class="tml-field" value="' + esc(current ? current.MainArtists.join(' ; ') : '') + '" placeholder="' + esc(t('overridePlaceholder')) + '" />'
+                        + '<div class="tml-actions">' + button('override-save', t('overrideSave'), true) + (current ? button('override-remove', t('overrideRemove'), false, ' tml-ghost') : '') + '</div>'
+                        + '<span class="tml-small tml-muted" id="tmlOverrideStatus">' + esc(message || (current ? t('overrideCurrent', current.MainArtists.join(', ')) : '')) + '</span>'
                         + '</div>'
-                        + '<p class="fieldDescription">' + esc(t('fetchers', s.Fetchers.join(' → '),
-                            Object.keys(s.BySource).map(function (k) { return (STRINGS[LANG]['source' + k] ? t('source' + k) : k) + ' ' + s.BySource[k]; }).join(', '))) + '</p>'
-                        + s.Notes.map(function (n) { return '<p class="fieldDescription">⚠ ' + esc(n) + '</p>'; }).join('')
-                        + '<details open><summary>' + esc(t('proposed', s.ProposedArtists.length)) + '</summary><div class="tml-chips">'
-                        + s.ProposedArtists.map(function (a) { return '<span title="' + esc(t('albumsCount', a.Albums)) + '">' + esc(a.Name) + '</span>'; }).join('') + '</div></details>'
-                        + '<details><summary>' + esc(t('leaving', hidden.length, merged.length, deleted.length)) + '</summary>'
-                        + '<p>' + esc(t('guests')) + '</p><div class="tml-chips">' + hidden.map(function (r) { return chip(r, r.Name); }).join('') + '</div>'
-                        + '<p>' + esc(t('merged')) + '</p><div class="tml-chips">' + merged.map(function (r) { return chip(r, r.Name + ' → ' + r.Into); }).join('') + '</div>'
-                        + '<p>' + esc(t('stray')) + '</p><div class="tml-chips">' + deleted.map(function (r) { return chip(r, r.Name); }).join('') + '</div></details>'
-                        + '<details><summary>' + esc(t('renamed', s.Renames.length)) + '</summary><div class="tml-chips">'
-                        + s.Renames.map(function (r) { return '<span>' + esc(r.From) + ' → ' + esc(r.To) + '</span>'; }).join('') + '</div></details>'
-                        + '<div class="tml-filters">' + FILTERS.map(function (f) {
-                            return '<button is="emby-button" type="button" class="emby-button ' + (filter === f ? 'tml-on' : '') + '" data-filter="' + f + '">' + esc(filterLabel(f)) + '</button>';
-                        }).join('') + '</div>';
-
-                    var rows = lib.Albums.filter(matches).map(function (a, i) {
-                        var id = 'tml-' + index + '-' + i;
-                        var badges = flags(a.Flags).map(function (f) { return '<span class="tml-flag tml-flag-' + f + '">' + esc(t('flag' + f)) + '</span>'; }).join('');
-                        var current = (a.CurrentAlbumArtists || []).join(', ');
-                        return '<tr class="tml-album" data-target="' + id + '"><td>' + esc(a.Path) + '<br><small>' + esc(a.ReleaseType || '') + '</small></td>'
-                            + '<td>' + (a.Changed ? '<span class="tml-old">' + esc(current) + '</span>' : '<span class="tml-same">' + esc(current) + '</span>') + '</td>'
-                            + '<td><b>' + esc(names(a.MainArtists)) + '</b></td>'
-                            + '<td>' + esc(sourceLabel(a)) + '<br><small>' + esc(t('conf' + a.Confidence)) + '</small></td>'
-                            + '<td>' + badges + '<br><small>' + esc((a.Notes || []).join(' · ')) + '</small></td></tr>'
-                            + '<tr class="tml-tracks" id="' + id + '" style="display:none"><td colspan="5">' + renderTracks(a) + '</td></tr>';
-                    }).join('');
-                    html += '<table class="tml-table"><thead><tr><th>' + esc(t('colAlbum')) + '</th><th>' + esc(t('colCurrent')) + '</th><th>' + esc(t('colProposed')) + '</th><th>' + esc(t('colSource')) + '</th><th>' + esc(t('colNotes')) + '</th></tr></thead><tbody>'
-                        + (rows || '<tr><td colspan="5">' + esc(t('noAlbums')) + '</td></tr>') + '</tbody></table>';
-                    return html;
+                        + '<div class="tml-section"><b class="tml-small">' + esc(t('tracks', a.Tracks.length)) + '</b><table class="tml-tracks"><tbody>' + tracks + '</tbody></table></div>';
                 }
 
                 function renderReport() {
-                    var el = page.querySelector('#tmlReport');
-                    if (!report) { el.innerHTML = '<p class="fieldDescription">' + esc(t('noAnalysis')) + '</p>'; return; }
+                    var hasReport = !!(report && report.Libraries && report.Libraries.length);
+                    $('#tmlReportEmpty').hidden = hasReport;
+                    $('#tmlReportBody').hidden = !hasReport;
+                    if (!hasReport) { return; }
+                    if (libIndex >= report.Libraries.length) { libIndex = 0; }
+                    var lib = library();
+                    var s = lib.Summary;
                     var mb = report.MusicBrainz || {};
-                    el.innerHTML = '<p class="fieldDescription">' + esc(t('analysisOf', date(report.GeneratedAt), mb.Requests || 0, mb.CacheHits || 0, mb.Failures || 0)) + '</p>'
-                        + report.Libraries.map(renderLibrary).join('');
+                    $('#tmlReportSummary').innerHTML = repaired()
+                        ? t('reportSummaryDone', s.ProposedArtists.length, changedCount(lib), reviewCount(lib))
+                        : t('reportSummary', s.ProposedArtists.length, s.CurrentArtistsTab, changedCount(lib), reviewCount(lib));
+                    $('#tmlReportMeta').textContent = t('reportMeta', date(report.GeneratedAt), s.Albums, s.Tracks, mb.Requests || 0, mb.CacheHits || 0, mb.Failures || 0, s.Fetchers.join(' → '));
+                    $('#tmlReportNotes').innerHTML = s.Notes.map(function (n) { return '<p class="tml-notice tml-small">' + esc(n) + '</p>'; }).join('');
+                    var libs = $('#tmlLibraries');
+                    libs.hidden = report.Libraries.length < 2;
+                    libs.innerHTML = report.Libraries.map(function (l, i) {
+                        return '<button type="button" class="tml-chip" data-library="' + i + '" aria-pressed="' + (i === libIndex) + '"><span>' + esc(l.Name) + '</span></button>';
+                    }).join('');
+                    renderFilters();
+                    renderGrid();
+                    renderLeaving();
+                    renderDetail();
                 }
 
-                function loadReport() {
-                    var getOverrides = ApiClient.fetch({ url: ApiClient.getUrl('TrueMusicLibrary/Overrides'), type: 'GET', dataType: 'json' })
-                        .then(function (o) { overrides = o || {}; }, function () { overrides = {}; });
-                    var getReport = ApiClient.fetch({ url: ApiClient.getUrl('TrueMusicLibrary/Analysis'), type: 'GET', dataType: 'json' })
-                        .then(function (r) { report = r; }, function () { report = null; });
-                    return Promise.all([getOverrides, getReport]).then(renderReport);
-                }
+                $('#tmlPanelReport').addEventListener('click', function (e) {
+                    var chip = e.target.closest('[data-filter]');
+                    if (chip) { filter = chip.getAttribute('data-filter'); shown = PAGE_SIZE; renderFilters(); renderGrid(); return; }
+                    var lib = e.target.closest('[data-library]');
+                    if (lib) { libIndex = +lib.getAttribute('data-library'); filter = 'changed'; shown = PAGE_SIZE; selected = null; renderReport(); return; }
+                    var card = e.target.closest('[data-album]');
+                    if (card) {
+                        selected = card.getAttribute('data-album');
+                        page.querySelectorAll('.tml-album').forEach(function (c) { c.setAttribute('aria-pressed', c === card ? 'true' : 'false'); });
+                        renderDetail();
+                        if (window.matchMedia('(max-width: 60em)').matches) { $('#tmlDetail').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+                        return;
+                    }
+                    if (e.target.closest('#tmlMore')) { shown += PAGE_SIZE; renderGrid(); return; }
+                    var action = e.target.closest('[data-action]');
+                    if (action && action.getAttribute('data-action') === 'override-save') { saveOverride(false); }
+                    if (action && action.getAttribute('data-action') === 'override-remove') { saveOverride(true); }
+                });
+
+                $('#tmlSearch').addEventListener('input', function (e) { search = e.target.value.trim().toLowerCase(); shown = PAGE_SIZE; renderGrid(); });
+
+                $('#tmlDetail').addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter' && e.target.id === 'tmlOverride') { e.preventDefault(); saveOverride(false); }
+                });
 
                 // ---------------------------------------------------------------- choix manuels
-                function saveOverride(box, remove) {
-                    var albumId = box.getAttribute('data-album');
-                    var status = box.querySelector('[data-override-status]');
-                    var artists = box.querySelector('input').value.split(';').map(function (n) { return n.trim(); }).filter(function (n) { return n; });
-                    if (!remove && artists.length === 0) { status.textContent = t('overrideEmpty'); return; }
+                function saveOverride(remove) {
+                    var albumId = selected;
+                    var artists = $('#tmlOverride').value.split(';').map(function (n) { return n.trim(); }).filter(function (n) { return n; });
+                    if (!remove && artists.length === 0) { $('#tmlOverrideStatus').textContent = t('overrideEmpty'); return; }
                     var request = remove
                         ? ApiClient.fetch({ url: ApiClient.getUrl('TrueMusicLibrary/Overrides/' + albumId), type: 'DELETE' })
                         : ApiClient.fetch({ url: ApiClient.getUrl('TrueMusicLibrary/Overrides/' + albumId), type: 'PUT', data: JSON.stringify({ MainArtists: artists }), contentType: 'application/json' });
                     request.then(function () {
                         if (remove) { delete overrides[albumId]; } else { overrides[albumId] = { MainArtists: artists }; }
-                        var detail = box.parentNode;
-                        var a = null;
-                        (report ? report.Libraries : []).forEach(function (l) { l.Albums.forEach(function (x) { if (x.Id === albumId) { a = x; } }); });
-                        if (a) { detail.querySelector('.tml-override').outerHTML = renderOverride(a); }
-                        detail.querySelector('[data-override-status]').textContent = t(remove ? 'overrideRemoved' : 'overrideSaved');
+                        renderFilters();
+                        renderGrid();
+                        renderDetail(t(remove ? 'overrideRemoved' : 'overrideSaved'));
                     });
                 }
 
                 // ---------------------------------------------------------------- tâches
-                function isRunning(x) { return x && (x.state === 'Running' || x.state === 'Cancelling'); }
-
-                function taskLabel(k) { return t('task' + k.charAt(0).toUpperCase() + k.slice(1)); }
-
-                function loadLastOperation() {
-                    var el = page.querySelector('#tmlLastOperation');
-                    ApiClient.fetch({ url: ApiClient.getUrl('TrueMusicLibrary/Operation/Last'), type: 'GET', dataType: 'json' }).then(function (r) {
-                        var label = t({ Restore: 'lastRestore', Scan: 'lastScan', Additions: 'lastAdditions' }[r.Operation] || 'lastRepair');
-                        el.innerHTML = '<p class="fieldDescription">' + esc(label + ' ' + date(r.FinishedAt || r.StartedAt) + ' — '
-                            + t('lastSummary', r.AlbumsUpdated, r.TracksUpdated, r.ArtistsRenamed, r.ArtistsCreated, r.ArtistsDeleted)
-                            + (r.Skipped ? t('skipped', r.Skipped) : '')
-                            + (r.RemainingAlbumChanges != null ? t('remaining', r.RemainingAlbumChanges, r.RemainingTrackChanges) : '')
-                            + (r.SnapshotId ? t('snapshot', r.SnapshotId) : '')) + '</p>'
-                            + (r.Errors && r.Errors.length ? '<p class="fieldDescription">⚠ ' + esc(t('errors', r.Errors.length, r.Errors.slice(0, 5).join(' ; '))) + '</p>' : '');
-                    }).catch(function () { el.innerHTML = ''; });
-                }
-
-                function pollStatus() {
-                    ApiClient.fetch({ url: ApiClient.getUrl('TrueMusicLibrary/Tasks/Status'), type: 'GET', dataType: 'json' }).then(function (s) {
-                        var el = page.querySelector('#tmlAnalysisState');
-                        var running = ['analyze', 'repair', 'restore'].filter(function (k) { return isRunning(s[k]); })[0];
-                        page.querySelector('#btnAnalyze').disabled = !!running;
-                        page.querySelector('#btnRepair').disabled = !!running;
-                        page.querySelector('#btnRestore').disabled = !!running || !s.canRestore;
-                        if (running) {
-                            el.textContent = t('running', taskLabel(running), Math.round(s[running].progress || 0));
-                            pollTimer = setTimeout(pollStatus, 2000);
-                            return;
-                        }
-
-                        var a = s.analyze || {};
-                        el.textContent = a.lastStatus ? t('lastAnalysis', t('status' + a.lastStatus)) + (a.lastError ? ' — ' + a.lastError : '') : '';
-                        ['repair', 'restore'].forEach(function (k) {
-                            if (s[k] && s[k].lastStatus && s[k].lastStatus !== 'Completed' && s[k].lastError) {
-                                el.textContent += ' — ' + taskLabel(k) + t('colon') + s[k].lastError;
-                            }
-                        });
-                        if (pollTimer) { pollTimer = null; loadReport(); loadLastOperation(); loadStatus(); }
-                    });
-                }
-
                 function runTask(path) {
                     ApiClient.fetch({ url: ApiClient.getUrl(path), type: 'POST' }).then(function () {
-                        pollTimer = setTimeout(pollStatus, 1000);
+                        clearTimeout(pollTimer);
+                        pollTimer = setTimeout(pollStatus, 800);
                     });
                 }
 
-                page.querySelector('#btnAnalyze').addEventListener('click', function () { runTask('TrueMusicLibrary/Analysis/Run'); });
-
-                page.querySelector('#btnRepair').addEventListener('click', function () {
+                function confirmRepair() {
                     var albums = 0, tracks = 0, deleted = 0, renames = 0;
                     (report ? report.Libraries : []).forEach(function (l) {
                         albums += l.Summary.ChangedAlbums; tracks += l.Summary.ChangedTracks; renames += l.Summary.Renames.length;
@@ -584,103 +925,152 @@
                     });
                     var message = report ? t('confirmRepair', albums, tracks, renames, deleted) : t('confirmRepairNoReport');
                     if (window.confirm(message)) { runTask('TrueMusicLibrary/Repair/Run'); }
-                });
+                }
 
-                page.querySelector('#btnRestore').addEventListener('click', function () {
-                    if (window.confirm(t('confirmRestore'))) { runTask('TrueMusicLibrary/Restore/Run'); }
-                });
-
-                page.querySelector('#tmlReport').addEventListener('click', function (e) {
-                    var button = e.target.closest('[data-filter]');
-                    if (button) { filter = button.getAttribute('data-filter'); renderReport(); return; }
-                    var overrideButton = e.target.closest('[data-override]');
-                    if (overrideButton) { saveOverride(overrideButton.closest('.tml-override'), overrideButton.getAttribute('data-override') === 'remove'); return; }
-                    var row = e.target.closest('tr.tml-album');
-                    if (row) {
-                        var detail = page.querySelector('#' + row.getAttribute('data-target'));
-                        detail.style.display = detail.style.display === 'none' ? '' : 'none';
+                function onAction(e) {
+                    var el = e.target.closest('[data-action]');
+                    if (!el) { return; }
+                    switch (el.getAttribute('data-action')) {
+                        case 'analyze': runTask('TrueMusicLibrary/Analysis/Run'); break;
+                        case 'repair': confirmRepair(); break;
+                        case 'restore': if (window.confirm(t('confirmRestore'))) { runTask('TrueMusicLibrary/Restore/Run'); } break;
+                        case 'report': showTab('Report'); break;
+                        case 'settings': showTab('Settings'); break;
+                        case 'filter': filter = el.getAttribute('data-filter'); shown = PAGE_SIZE; renderReport(); showTab('Report'); break;
                     }
+                }
+
+                $('#tmlPanelHome').addEventListener('click', onAction);
+                $('#tmlReportEmpty').addEventListener('click', onAction);
+
+                function getJson(path) {
+                    return ApiClient.fetch({ url: ApiClient.getUrl(path), type: 'GET', dataType: 'json' }).then(function (r) { return r; }, function () { return null; });
+                }
+
+                function loadAll() {
+                    return Promise.all([
+                        getJson('TrueMusicLibrary/Status').then(function (r) { status = r; }),
+                        getJson('TrueMusicLibrary/Tasks/Status').then(function (r) { tasks = r; }),
+                        getJson('TrueMusicLibrary/Operation/Last').then(function (r) { lastOp = r; }),
+                        getJson('TrueMusicLibrary/Overrides').then(function (r) { overrides = r || {}; }),
+                        getJson('TrueMusicLibrary/Analysis').then(function (r) { report = r; })
+                    ]).then(function () {
+                        renderHeader();
+                        renderHome();
+                        renderReport();
+                        if (running()) { pollTimer = setTimeout(pollStatus, 2000); }
+                    });
+                }
+
+                function pollStatus() {
+                    var wasRunning = !!running();
+                    getJson('TrueMusicLibrary/Tasks/Status').then(function (r) {
+                        tasks = r;
+                        if (running()) {
+                            renderHeader();
+                            renderHome();
+                            pollTimer = setTimeout(pollStatus, 2000);
+                        } else if (wasRunning || r) {
+                            loadAll();
+                        }
+                    });
+                }
+
+                // ---------------------------------------------------------------- réglages
+                var SOURCES = { Providers: 'srcProviders', Tags: 'srcTags', Folder: 'srcFolder' };
+
+                function renderOrder() {
+                    $('#tmlOrder').innerHTML = order.map(function (k, i) {
+                        return '<li><i>' + (i + 1) + '</i><span>' + esc(t(SOURCES[k])) + '</span>'
+                            + '<button type="button" class="tml-btn" data-move="' + i + '" data-dir="-1" aria-label="' + esc(t('moveUp') + ' : ' + t(SOURCES[k])) + '"' + (i === 0 ? ' disabled' : '') + '>' + icon(ICONS.up) + '</button>'
+                            + '<button type="button" class="tml-btn" data-move="' + i + '" data-dir="1" aria-label="' + esc(t('moveDown') + ' : ' + t(SOURCES[k])) + '"' + (i === order.length - 1 ? ' disabled' : '') + '>' + icon(ICONS.down) + '</button></li>';
+                    }).join('');
+                }
+
+                $('#tmlOrder').addEventListener('click', function (e) {
+                    var b = e.target.closest('[data-move]');
+                    if (!b) { return; }
+                    var i = +b.getAttribute('data-move'), j = i + (+b.getAttribute('data-dir'));
+                    var x = order[i]; order[i] = order[j]; order[j] = x;
+                    renderOrder();
+                    var again = $('#tmlOrder').querySelector('[data-move="' + j + '"][data-dir="' + b.getAttribute('data-dir') + '"]');
+                    (again && !again.disabled ? again : $('#tmlOrder').querySelector('[data-move="' + j + '"]:not([disabled])')).focus();
                 });
 
-                page.querySelector('#tmlReport').addEventListener('keydown', function (e) {
-                    if (e.key === 'Enter' && e.target.matches('.tml-override input')) { e.preventDefault(); saveOverride(e.target.closest('.tml-override'), false); }
-                });
-
-                function loadStatus() {
-                    var el = page.querySelector('#TrueMusicLibraryStatus');
-                    ApiClient.fetch({ url: ApiClient.getUrl('TrueMusicLibrary/Status'), type: 'GET', dataType: 'json' })
-                        .then(function (s) {
-                            el.textContent = t('version', s.version, s.target);
-                            var p = s.persistence || {};
-                            page.querySelector('#tmlPersistence').textContent = p.active
-                                ? t('persistenceActive', date(p.since), p.albums) + (p.updatedAt ? t('persistenceUpdated', date(p.updatedAt)) : '')
-                                : (p.since ? t('persistenceOff') : t('persistenceInactive'));
-                        })
-                        .catch(function () { el.textContent = ''; });
+                // Ordre enregistré → les trois sources (absentes complétées dans l'ordre par défaut).
+                function parseOrder(value) {
+                    var list = String(value || '').split(/[\s,;>]+/).filter(function (x) { return SOURCES[x]; });
+                    ['Providers', 'Tags', 'Folder'].forEach(function (x) { if (list.indexOf(x) < 0) { list.push(x); } });
+                    return list.slice(0, 3);
                 }
 
-                // Ordre enregistré → une des options (sources absentes complétées dans l'ordre par défaut).
-                function sourceOrderValue(value) {
-                    var order = String(value || '').split(/[\s,;>]+/).filter(function (x) { return x; });
-                    ['Providers', 'Tags', 'Folder'].forEach(function (x) { if (order.indexOf(x) < 0) { order.push(x); } });
-                    var text = order.slice(0, 3).join(',');
-                    return page.querySelector('#selSourceOrder option[value="' + text + '"]') ? text : 'Providers,Tags,Folder';
+                function setRadio(name, value, fallback) {
+                    var input = page.querySelector('input[name="' + name + '"][value="' + value + '"]') || page.querySelector('input[name="' + name + '"][value="' + fallback + '"]');
+                    input.checked = true;
                 }
 
-                function showOriginalScript() {
-                    page.querySelector('#tmlOriginalScriptContainer').style.display = page.querySelector('#selNonLatin').value === 'OriginalListed' ? '' : 'none';
-                }
+                function getRadio(name) { var input = page.querySelector('input[name="' + name + '"]:checked'); return input ? input.value : null; }
 
-                page.querySelector('#selNonLatin').addEventListener('change', showOriginalScript);
+                function showOriginalScript() { $('#tmlOriginalScriptContainer').hidden = getRadio('tmlNonLatin') !== 'OriginalListed'; }
+
+                page.querySelectorAll('input[name="tmlNonLatin"]').forEach(function (r) { r.addEventListener('change', showOriginalScript); });
+
+                function fillSettings(c) {
+                    order = parseOrder(c.SourceOrder);
+                    renderOrder();
+                    setRadio('tmlCollab', c.Collaboration, 'Both');
+                    setRadio('tmlCompilation', c.Compilation, 'FolderArtist');
+                    setRadio('tmlDisplay', c.DisplayName, 'MusicBrainz');
+                    setRadio('tmlNonLatin', c.NonLatinNames, 'Latin');
+                    showOriginalScript();
+                    $('#txtOriginalScript').value = c.OriginalScriptArtists || '';
+                    $('#txtVariousArtists').value = c.VariousArtistsName || '';
+                    $('#txtVariousArtists').placeholder = LANG === 'fr' ? 'Artistes variés' : 'Various Artists';
+                    $('#txtGuestJoins').value = c.GuestJoinPhrases || '';
+                    $('#txtWhitelist').value = c.NameWhitelist || '';
+                    $('#chkRewrite').checked = c.EnableArtistsRouteRewrite !== false;
+                    $('#chkPersistence').checked = c.EnablePersistence !== false;
+                    $('#chkAfterChanges').checked = c.UpdateAfterChanges !== false;
+                    $('#chkHideGuests').checked = c.HideGuestArtists !== false;
+                    $('#chkHideTab').checked = c.HideAlbumArtistsTab !== false;
+                }
 
                 page.addEventListener('pageshow', function () {
                     translatePage();
+                    renderOrder();
                     Dashboard.showLoadingMsg();
-                    ApiClient.getPluginConfiguration(pluginId).then(function (config) {
-                        page.querySelector('#selCollaboration').value = config.Collaboration || 'Both';
-                        page.querySelector('#selCompilation').value = config.Compilation || 'FolderArtist';
-                        page.querySelector('#selDisplayName').value = config.DisplayName || 'MusicBrainz';
-                        page.querySelector('#selNonLatin').value = config.NonLatinNames || 'Latin';
-                        page.querySelector('#txtOriginalScript').value = config.OriginalScriptArtists || '';
-                        page.querySelector('#selSourceOrder').value = sourceOrderValue(config.SourceOrder);
-                        showOriginalScript();
-                        page.querySelector('#txtVariousArtists').value = config.VariousArtistsName || '';
-                        page.querySelector('#txtGuestJoins').value = config.GuestJoinPhrases || '';
-                        page.querySelector('#txtWhitelist').value = config.NameWhitelist || '';
-                        page.querySelector('#chkRewrite').checked = config.EnableArtistsRouteRewrite !== false;
-                        page.querySelector('#chkPersistence').checked = config.EnablePersistence !== false;
-                        page.querySelector('#chkAfterChanges').checked = config.UpdateAfterChanges !== false;
-                        page.querySelector('#chkHideGuests').checked = config.HideGuestArtists !== false;
-                        page.querySelector('#chkHideTab').checked = config.HideAlbumArtistsTab !== false;
+                    ApiClient.getPluginConfiguration(pluginId).then(function (c) {
+                        config = c;
+                        fillSettings(c);
                         Dashboard.hideLoadingMsg();
-                        loadStatus();
-                        loadReport();
-                        loadLastOperation();
-                        pollStatus();
+                        loadAll();
                     });
                 });
 
-                page.querySelector('#TrueMusicLibraryConfigForm').addEventListener('submit', function (e) {
+                page.addEventListener('pagehide', function () { clearTimeout(pollTimer); pollTimer = null; });
+
+                $('#TrueMusicLibraryConfigForm').addEventListener('submit', function (e) {
                     e.preventDefault();
                     Dashboard.showLoadingMsg();
-                    ApiClient.getPluginConfiguration(pluginId).then(function (config) {
-                        config.Collaboration = page.querySelector('#selCollaboration').value;
-                        config.Compilation = page.querySelector('#selCompilation').value;
-                        config.DisplayName = page.querySelector('#selDisplayName').value;
-                        config.NonLatinNames = page.querySelector('#selNonLatin').value;
-                        config.OriginalScriptArtists = page.querySelector('#txtOriginalScript').value;
-                        config.SourceOrder = page.querySelector('#selSourceOrder').value;
-                        config.VariousArtistsName = page.querySelector('#txtVariousArtists').value;
-                        config.GuestJoinPhrases = page.querySelector('#txtGuestJoins').value;
-                        config.NameWhitelist = page.querySelector('#txtWhitelist').value;
-                        config.EnableArtistsRouteRewrite = page.querySelector('#chkRewrite').checked;
-                        config.EnablePersistence = page.querySelector('#chkPersistence').checked;
-                        config.UpdateAfterChanges = page.querySelector('#chkAfterChanges').checked;
-                        config.HideGuestArtists = page.querySelector('#chkHideGuests').checked;
-                        config.HideAlbumArtistsTab = page.querySelector('#chkHideTab').checked;
-                        ApiClient.updatePluginConfiguration(pluginId, config).then(function (result) {
+                    ApiClient.getPluginConfiguration(pluginId).then(function (c) {
+                        c.SourceOrder = order.join(',');
+                        c.Collaboration = getRadio('tmlCollab');
+                        c.Compilation = getRadio('tmlCompilation');
+                        c.DisplayName = getRadio('tmlDisplay');
+                        c.NonLatinNames = getRadio('tmlNonLatin');
+                        c.OriginalScriptArtists = $('#txtOriginalScript').value;
+                        c.VariousArtistsName = $('#txtVariousArtists').value;
+                        c.GuestJoinPhrases = $('#txtGuestJoins').value;
+                        c.NameWhitelist = $('#txtWhitelist').value;
+                        c.EnableArtistsRouteRewrite = $('#chkRewrite').checked;
+                        c.EnablePersistence = $('#chkPersistence').checked;
+                        c.UpdateAfterChanges = $('#chkAfterChanges').checked;
+                        c.HideGuestArtists = $('#chkHideGuests').checked;
+                        c.HideAlbumArtistsTab = $('#chkHideTab').checked;
+                        ApiClient.updatePluginConfiguration(pluginId, c).then(function (result) {
                             Dashboard.processPluginConfigurationUpdateResult(result);
-                            loadStatus();
+                            config = c;
+                            getJson('TrueMusicLibrary/Status').then(function (r) { status = r; renderHeader(); renderHome(); });
                         });
                     });
                     return false;

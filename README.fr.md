@@ -29,8 +29,8 @@ D'origine, Jellyfin met dans « Artistes » tous les noms trouvés dans un tag :
 
 - Pour chaque album, single ou EP, les **artistes principaux** sont pris dans les fournisseurs de métadonnées de la bibliothèque, dans leur ordre (crédits de la release MusicBrainz, puis TheAudioDB…), puis dans les tags, puis dans le dossier de l'artiste. Cet ordre se règle, par exemple les tags d'abord pour faire confiance à vos propres artistes d'album.
 - Les **collaborations** (`A & B`) apparaissent chez chaque artiste ; les **compilations et BO** chez l'artiste du dossier.
-- Un rapport montre, pour chaque album, les artistes actuels et proposés, la source, la confiance et les désaccords avec les tags et le dossier. Rien n'est modifié dans Jellyfin.
-- **Choix manuel** : dépliez un album du rapport pour imposer ses artistes principaux.
+- Un rapport montre chaque album avec sa pochette, les artistes actuels et proposés, la source et la confiance ; les albums où les sources ne sont pas d'accord sont signalés « à vérifier ». Rien n'est modifié dans Jellyfin.
+- **Choix manuel** : cliquez sur un album du rapport pour voir ses pistes et imposer ses artistes principaux.
 
 ### Réparer
 
@@ -114,14 +114,14 @@ La première analyse interroge MusicBrainz à une requête par seconde (environ 
 ## Dépannage
 
 - **Rien n'a changé après « Analyser »** : normal, l'analyse ne modifie rien. « Réparer » l'applique.
-- **Des invités apparaissent encore dans « Artistes » ou dans la recherche** : la liste unique ne s'applique qu'une fois la médiathèque réparée. La page de configuration indique si la persistance est active ; rechargez la page web (`Ctrl+F5`).
-- **Un album a le mauvais artiste principal** : dépliez-le dans le rapport pour voir la source et les désaccords, puis imposez ses artistes à la main. Le choix s'applique à la prochaine analyse et à la prochaine réparation, et au prochain scan une fois la médiathèque réparée.
+- **Des invités apparaissent encore dans « Artistes » ou dans la recherche** : la liste unique ne s'applique qu'une fois la médiathèque réparée. Le haut de la page du plugin indique l'état de la médiathèque (« Réparée · gardée à jour ») ; rechargez la page web (`Ctrl+F5`).
+- **Un album a le mauvais artiste principal** : cliquez dessus dans le rapport pour voir la source et les désaccords, puis imposez ses artistes à la main. Le choix s'applique à la prochaine analyse et à la prochaine réparation, et au prochain scan une fois la médiathèque réparée.
 - **« The instance of entity type 'People' cannot be tracked… »** (Jellyfin 12, versions avant la 0.1.2) : une piste crédite un compositeur ou un parolier dont le nom a une majuscule accentuée. Mettez le plugin à jour, puis relancez « Réparer ».
-- **Des noms japonais, chinois ou cyrilliques transcrits en latin** : réglez « Noms non latins » sur « Écriture d'origine », ou gardez l'écriture d'origine pour les seuls artistes listés, puis analysez et réparez de nouveau.
+- **Des noms japonais, chinois ou cyrilliques transcrits en latin** : dans les réglages, choisissez « Écriture d'origine » pour les noms japonais, chinois, coréens, cyrilliques…, ou « Au cas par cas » pour garder l'écriture d'origine des seuls artistes listés, puis analysez et réparez de nouveau.
 - **Séparateurs de tags personnalisés de Jellyfin** : inutiles, le plugin découpe lui-même `A;B`, `feat.`, `&`… et ne coupe jamais les noms qu'il connaît (artistes MusicBrainz, dossiers, liste « Noms à ne jamais couper »). Si les séparateurs de Jellyfin coupent un nom comme `AC/DC`, le plugin risque de ne pas pouvoir le recoller, sauf sur les albums reconnus par MusicBrainz.
 - **L'analyse est très lente, ou le journal montre des délais dépassés vers MusicBrainz** (versions avant la 0.1.3) : mettez le plugin à jour. Depuis la 0.1.3, si le serveur ne joint pas MusicBrainz, l'analyse se termine avec les autres sources et le rapport indique « MusicBrainz injoignable » : vérifiez que Jellyfin récupère lui-même les métadonnées MusicBrainz (« Actualiser les métadonnées » sur un album), puis relancez l'analyse.
 - **L'onglet « Artistes de l'album » est toujours là** : rechargez la page web (`Ctrl+F5`) et vérifiez le réglage « Cacher l'onglet Artistes de l'album ».
-- **Pour tout défaire** : « Restaurer » dans la page de configuration, puis désinstallez si vous le souhaitez.
+- **Pour tout défaire** : « Restaurer… » dans l'accueil de la page du plugin, puis désinstallez si vous le souhaitez.
 
 <details>
 <summary><b>Développement</b></summary>

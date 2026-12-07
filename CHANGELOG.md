@@ -2,6 +2,10 @@
 
 What's new in each version, as shown in Jellyfin's plugin catalog.
 
+## 0.3.0
+
+- New plugin page, simpler to use. **Home** shows a single card that tells you where your library stands (not analyzed yet, analysis ready, being repaired, repaired) and offers the one button that matters, with the key figures below. **Report** shows albums as a grid of covers, before → after, with filters (to change, to check, collaborations…) and a search; click an album to see its tracks and impose its main artists. **Settings** are asked as plain questions, with switches and examples instead of drop-down lists; rarely used options are under "Advanced".
+
 ## 0.2.1
 
 - Update after additions: the plugin now waits until Jellyfin has read the added tracks and albums (tags, MusicBrainz identifiers, cover art) before deciding. When Jellyfin's refresh queue was busy, the plugin could decide from the folder name alone and do it again a few minutes later.
